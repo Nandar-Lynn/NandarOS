@@ -3,10 +3,10 @@
 A macOS 9-themed portfolio built with pure HTML, CSS, and vanilla JavaScript.  
 No frameworks. No build tools. No dependencies.
 
-## 🖥️ Live Demo
-**[nandar-lynn.github.io/portfolio](https://nandar-lynn.github.io/portfolio)**
+## Live Demo
+**(https://nandar-os.vercel.app)**
 
-## 📁 Structure
+## Structure
 
 ```
 portfolio/
@@ -24,7 +24,7 @@ portfolio/
 └── README.md
 ```
 
-## ✨ Features
+## Features
 
 - **Boot sequence** → Login screen → Desktop
 - **Draggable windows** with minimize / maximize / close
@@ -36,7 +36,7 @@ portfolio/
 - **Web Audio API** sound effects — no audio files required
 - **Sticky note** with a real grocery list
 
-## 🚀 Deploy
+## Deploy
 
 No build step needed.  
 Push to GitHub and enable **GitHub Pages** (Settings → Pages → main branch).
