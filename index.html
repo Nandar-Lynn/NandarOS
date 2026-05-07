@@ -1,0 +1,2349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nandar's Portfolio — System 9</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- BOOT -->
+<div id="boot-screen">
+  <div id="boot-logo">🖥️</div>
+  <div id="boot-name">MacOS 9</div>
+  <div id="boot-version">Version 9.2.2 &nbsp;|&nbsp; © 1999 Apple Computer, Inc.</div>
+  <div id="boot-bar-wrap"><div id="boot-bar"></div></div>
+  <div class="boot-welcome">Starting up…</div>
+</div>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div id="login-box">
+    <h2>Welcome to MacOS 9</h2>
+    <div style="font-size:12px;color:#555;margin-top:-8px;">Select a user to log in</div>
+    <div class="login-user-btn" onclick="doLogin()" title="Click to log in as Nandar">
+      <div class="login-user-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" shape-rendering="crispEdges">
+  <!-- monitor body -->
+  <rect x="4" y="4" width="28" height="20" fill="#d4d0c8" stroke="#000" stroke-width="1"/>
+  <!-- screen bezel -->
+  <rect x="6" y="6" width="24" height="16" fill="#000080"/>
+  <!-- highlight top-left -->
+  <rect x="4" y="4" width="28" height="1" fill="#fff"/>
+  <rect x="4" y="4" width="1" height="20" fill="#fff"/>
+  <!-- shadow bottom-right -->
+  <rect x="4" y="23" width="28" height="1" fill="#404040"/>
+  <rect x="31" y="4" width="1" height="20" fill="#404040"/>
+  <!-- face on screen -->
+  <rect x="13" y="10" width="2" height="2" fill="#fff"/>
+  <rect x="21" y="10" width="2" height="2" fill="#fff"/>
+  <rect x="12" y="15" width="1" height="1" fill="#fff"/>
+  <rect x="13" y="16" width="10" height="1" fill="#fff"/>
+  <rect x="23" y="15" width="1" height="1" fill="#fff"/>
+  <!-- stand neck -->
+  <rect x="15" y="24" width="6" height="3" fill="#a0a0a0" stroke="#000" stroke-width="1"/>
+  <!-- base -->
+  <rect x="10" y="27" width="16" height="3" fill="#c0c0c0" stroke="#000" stroke-width="1"/>
+  <rect x="10" y="27" width="16" height="1" fill="#fff"/>
+</svg></div>
+      <div class="login-user-name">Nandar</div>
+    </div>
+    <div class="login-hint">Click your name to log in</div>
+  </div>
+</div>
+
+<!-- MENU BAR -->
+<div id="menubar">
+  <div class="apple menu-item" title="Apple Menu">
+    &#63743;
+    <div class="dropdown">
+      <div class="dropdown-item" onclick="showAboutPortfolio()">About This Portfolio</div>
+      <div class="dropdown-sep"></div>
+      <div class="dropdown-item">Control Panels</div>
+      <div class="dropdown-item">Extensions</div>
+      <div class="dropdown-sep"></div>
+      <div class="dropdown-item" onclick="doShutdown()">Shut Down…</div>
+    </div>
+  </div>
+  <div class="menu-item" id="menu-file">File
+    <div class="dropdown">
+      <div class="dropdown-item" onclick="showAbout()">Open About Me</div>
+      <div class="dropdown-item" onclick="showProjects()">Open Projects</div>
+      <div class="dropdown-item" onclick="showResume()">Open Résumé</div>
+      <div class="dropdown-item" onclick="openSafari()">Open Safari</div>
+      <div class="dropdown-sep"></div>
+      <div class="dropdown-item" onclick="doEmail()">Send Email</div>
+    </div>
+  </div>
+  <div class="menu-item" id="menu-edit">Edit
+    <div class="dropdown">
+      <div class="dropdown-item">Undo &nbsp;&nbsp;⌘Z</div>
+      <div class="dropdown-sep"></div>
+      <div class="dropdown-item">Cut &nbsp;&nbsp;&nbsp;&nbsp;⌘X</div>
+      <div class="dropdown-item">Copy &nbsp;&nbsp;⌘C</div>
+      <div class="dropdown-item">Paste &nbsp;⌘V</div>
+    </div>
+  </div>
+  <div class="menu-item" id="menu-view">View
+    <div class="dropdown">
+      <div class="dropdown-item" onclick="toggleSticky()">Toggle Sticky Note</div>
+      <div class="dropdown-sep"></div>
+      <div class="dropdown-item">as Icons</div>
+      <div class="dropdown-item">as List</div>
+    </div>
+  </div>
+  <div class="menu-clock" id="menu-clock">12:00 PM</div>
+</div>
+
+<!-- DESKTOP -->
+<div id="desktop">
+
+  <!-- Desktop Icons (left column) -->
+  <div class="desk-icon" style="top:20px;left:20px;" ondblclick="showAbout()" onclick="selectIcon(this)">
+    <div class="icon-img"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" shape-rendering="crispEdges">
+  <!-- monitor body -->
+  <rect x="4" y="4" width="28" height="20" fill="#d4d0c8" stroke="#000" stroke-width="1"/>
+  <!-- screen bezel -->
+  <rect x="6" y="6" width="24" height="16" fill="#000080"/>
+  <!-- highlight top-left -->
+  <rect x="4" y="4" width="28" height="1" fill="#fff"/>
+  <rect x="4" y="4" width="1" height="20" fill="#fff"/>
+  <!-- shadow bottom-right -->
+  <rect x="4" y="23" width="28" height="1" fill="#404040"/>
+  <rect x="31" y="4" width="1" height="20" fill="#404040"/>
+  <!-- face on screen -->
+  <rect x="13" y="10" width="2" height="2" fill="#fff"/>
+  <rect x="21" y="10" width="2" height="2" fill="#fff"/>
+  <rect x="12" y="15" width="1" height="1" fill="#fff"/>
+  <rect x="13" y="16" width="10" height="1" fill="#fff"/>
+  <rect x="23" y="15" width="1" height="1" fill="#fff"/>
+  <!-- stand neck -->
+  <rect x="15" y="24" width="6" height="3" fill="#a0a0a0" stroke="#000" stroke-width="1"/>
+  <!-- base -->
+  <rect x="10" y="27" width="16" height="3" fill="#c0c0c0" stroke="#000" stroke-width="1"/>
+  <rect x="10" y="27" width="16" height="1" fill="#fff"/>
+</svg></div>
+    <div class="icon-label">About Me</div>
+  </div>
+  <div class="desk-icon" style="top:110px;left:20px;" ondblclick="showProjects()" onclick="selectIcon(this)">
+    <div class="icon-img"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" shape-rendering="crispEdges">
+  <!-- folder tab -->
+  <rect x="4" y="10" width="10" height="3" fill="#d4a800" stroke="#000" stroke-width="1"/>
+  <rect x="13" y="11" width="2" height="2" fill="#d4d0c8"/>
+  <!-- folder body -->
+  <rect x="4" y="12" width="28" height="18" fill="#f0c830" stroke="#000" stroke-width="1"/>
+  <!-- highlight -->
+  <rect x="4" y="12" width="28" height="1" fill="#ffd84a"/>
+  <rect x="4" y="12" width="1" height="18" fill="#ffd84a"/>
+  <!-- shadow -->
+  <rect x="4" y="29" width="28" height="1" fill="#a07800"/>
+  <rect x="31" y="12" width="1" height="18" fill="#a07800"/>
+  <!-- dither lines inside -->
+  <rect x="8" y="16" width="20" height="1" fill="#d4a800" opacity="0.4"/>
+  <rect x="8" y="20" width="20" height="1" fill="#d4a800" opacity="0.4"/>
+  <rect x="8" y="24" width="20" height="1" fill="#d4a800" opacity="0.4"/>
+</svg></div>
+    <div class="icon-label">Projects</div>
+  </div>
+  <div class="desk-icon" style="top:200px;left:20px;" ondblclick="showResume()" onclick="selectIcon(this)">
+    <div class="icon-img"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" shape-rendering="crispEdges">
+  <!-- page body -->
+  <rect x="6" y="3" width="22" height="28" fill="#fff" stroke="#000" stroke-width="1"/>
+  <!-- dog-ear top-right -->
+  <polygon points="22,3 28,3 28,9 22,3" fill="#d4d0c8" stroke="#000" stroke-width="1"/>
+  <polygon points="22,3 28,9 22,9" fill="#e0e0e0"/>
+  <!-- highlight -->
+  <rect x="6" y="3" width="16" height="1" fill="#fff"/>
+  <rect x="6" y="3" width="1" height="28" fill="#fff"/>
+  <!-- shadow -->
+  <rect x="6" y="30" width="22" height="1" fill="#808080"/>
+  <rect x="27" y="3" width="1" height="28" fill="#808080"/>
+  <!-- text lines -->
+  <rect x="10" y="13" width="14" height="2" fill="#333"/>
+  <rect x="10" y="17" width="16" height="1" fill="#888"/>
+  <rect x="10" y="20" width="12" height="1" fill="#888"/>
+  <rect x="10" y="23" width="15" height="1" fill="#888"/>
+  <rect x="10" y="26" width="10" height="1" fill="#888"/>
+  <!-- PDF badge -->
+  <rect x="8" y="6" width="12" height="6" fill="#cc0000" stroke="#000" stroke-width="1"/>
+  <rect x="8" y="6" width="12" height="1" fill="#ff4040"/>
+  <rect x="9" y="7" width="2" height="4" fill="#fff"/>
+  <rect x="12" y="7" width="1" height="2" fill="#fff"/>
+  <rect x="14" y="7" width="1" height="4" fill="#fff"/>
+  <rect x="15" y="7" width="2" height="2" fill="#fff"/>
+  <rect x="14" y="9" width="2" height="2" fill="#fff"/>
+  <rect x="17" y="7" width="2" height="4" fill="#fff"/>
+</svg></div>
+    <div class="icon-label">Résumé.pdf</div>
+  </div>
+  <div class="desk-icon" style="top:290px;left:20px;" ondblclick="openSafari()" onclick="selectIcon(this)">
+    <div class="icon-img"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" shape-rendering="crispEdges">
+  <!-- outer ring -->
+  <rect x="4" y="4" width="28" height="28" fill="#d4d0c8" stroke="#000" stroke-width="1"/>
+  <rect x="4" y="4" width="28" height="1" fill="#fff"/>
+  <rect x="4" y="4" width="1" height="28" fill="#fff"/>
+  <rect x="4" y="31" width="28" height="1" fill="#404040"/>
+  <rect x="31" y="4" width="1" height="28" fill="#404040"/>
+  <!-- inner circle -->
+  <rect x="8" y="8" width="20" height="20" fill="#c8e4ff" stroke="#000" stroke-width="1"/>
+  <!-- compass N needle (red) -->
+  <rect x="17" y="9" width="2" height="8" fill="#cc0000"/>
+  <!-- compass S needle (white) -->
+  <rect x="17" y="19" width="2" height="8" fill="#fff" stroke="#808080" stroke-width="1"/>
+  <!-- compass E/W -->
+  <rect x="9" y="17" width="8" height="2" fill="#808080"/>
+  <rect x="19" y="17" width="8" height="2" fill="#808080"/>
+  <!-- center dot -->
+  <rect x="16" y="16" width="4" height="4" fill="#000"/>
+  <rect x="17" y="17" width="2" height="2" fill="#fff"/>
+</svg></div>
+    <div class="icon-label">Safari</div>
+  </div>
+  <div class="desk-icon" style="top:380px;left:20px;" ondblclick="doEmail()" onclick="selectIcon(this)">
+    <div class="icon-img"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" shape-rendering="crispEdges">
+  <!-- envelope body -->
+  <rect x="4" y="10" width="28" height="20" fill="#fff" stroke="#000" stroke-width="1"/>
+  <rect x="4" y="10" width="28" height="1" fill="#fff"/>
+  <rect x="4" y="10" width="1" height="20" fill="#fff"/>
+  <rect x="4" y="29" width="28" height="1" fill="#808080"/>
+  <rect x="31" y="10" width="1" height="20" fill="#808080"/>
+  <!-- envelope flap (open V shape) -->
+  <rect x="4" y="10" width="28" height="1" fill="#000"/>
+  <!-- diagonal lines for flap -->
+  <line x1="4" y1="10" x2="18" y2="20" stroke="#000" stroke-width="1"/>
+  <line x1="32" y1="10" x2="18" y2="20" stroke="#000" stroke-width="1"/>
+  <!-- stamp area -->
+  <rect x="24" y="12" width="6" height="5" fill="#c8e4ff" stroke="#000" stroke-width="1"/>
+  <rect x="25" y="13" width="4" height="3" fill="#0050a0"/>
+</svg></div>
+    <div class="icon-label">Mail</div>
+  </div>
+  <div class="desk-icon" style="top:20px;right:20px;" ondblclick="openCalc()" onclick="selectIcon(this)">
+    <div class="icon-img"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" shape-rendering="crispEdges">
+  <rect x="5" y="3" width="26" height="30" fill="#c0c0c0" stroke="#000" stroke-width="1"/>
+  <rect x="5" y="3" width="26" height="1" fill="#fff"/>
+  <rect x="5" y="3" width="1" height="30" fill="#fff"/>
+  <rect x="5" y="32" width="26" height="1" fill="#404040"/>
+  <rect x="30" y="3" width="1" height="30" fill="#404040"/>
+  <rect x="7" y="5" width="22" height="8" fill="#99cc66" stroke="#000" stroke-width="1"/>
+  <rect x="7" y="5" width="22" height="1" fill="#ccff99"/>
+  <rect x="18" y="7" width="8" height="4" fill="#669933"/>
+  <rect x="8" y="15" width="5" height="4" fill="#d4d0c8" stroke="#000" stroke-width="1"/>
+  <rect x="15" y="15" width="5" height="4" fill="#d4d0c8" stroke="#000" stroke-width="1"/>
+  <rect x="22" y="15" width="5" height="4" fill="#ff9900" stroke="#000" stroke-width="1"/>
+  <rect x="8" y="21" width="5" height="4" fill="#d4d0c8" stroke="#000" stroke-width="1"/>
+  <rect x="15" y="21" width="5" height="4" fill="#d4d0c8" stroke="#000" stroke-width="1"/>
+  <rect x="22" y="21" width="5" height="4" fill="#d4d0c8" stroke="#000" stroke-width="1"/>
+  <rect x="8" y="27" width="5" height="4" fill="#d4d0c8" stroke="#000" stroke-width="1"/>
+  <rect x="15" y="27" width="5" height="4" fill="#d4d0c8" stroke="#000" stroke-width="1"/>
+  <rect x="22" y="27" width="5" height="4" fill="#cc0000" stroke="#000" stroke-width="1"/>
+</svg></div>
+    <div class="icon-label">Calculator</div>
+  </div>
+
+  <div class="desk-icon" style="top:110px;right:20px;" ondblclick="openSnake()" onclick="selectIcon(this)">
+    <div class="icon-img"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" shape-rendering="crispEdges">
+  <rect x="3" y="3" width="30" height="30" fill="#111" stroke="#000" stroke-width="1"/>
+  <rect x="3" y="3" width="30" height="1" fill="#333"/>
+  <rect x="3" y="3" width="1" height="30" fill="#333"/>
+  <rect x="6" y="24" width="4" height="4" fill="#00cc00"/>
+  <rect x="10" y="24" width="4" height="4" fill="#00aa00"/>
+  <rect x="14" y="24" width="4" height="4" fill="#009900"/>
+  <rect x="14" y="20" width="4" height="4" fill="#009900"/>
+  <rect x="14" y="16" width="4" height="4" fill="#009900"/>
+  <rect x="18" y="16" width="4" height="4" fill="#009900"/>
+  <rect x="22" y="16" width="4" height="4" fill="#009900"/>
+  <rect x="22" y="12" width="4" height="4" fill="#00cc00"/>
+  <rect x="23" y="13" width="1" height="1" fill="#fff"/>
+  <rect x="25" y="13" width="1" height="1" fill="#fff"/>
+  <rect x="24" y="14" width="2" height="1" fill="#ff4400"/>
+  <rect x="26" y="8" width="3" height="3" fill="#ff2200"/>
+</svg></div>
+    <div class="icon-label">Snake</div>
+  </div>
+
+  <div class="desk-icon" style="top:200px;right:20px;" ondblclick="openBomb()" onclick="selectIcon(this)">
+    <div class="icon-img"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" shape-rendering="crispEdges">
+  <rect x="3" y="3" width="30" height="30" fill="#c0c0c0" stroke="#000" stroke-width="1"/>
+  <rect x="3" y="3" width="30" height="1" fill="#fff"/>
+  <rect x="3" y="3" width="1" height="30" fill="#fff"/>
+  <rect x="3" y="32" width="30" height="1" fill="#808080"/>
+  <rect x="32" y="3" width="1" height="30" fill="#808080"/>
+  <rect x="5" y="5" width="4" height="4" fill="#c0c0c0" stroke="#808080" stroke-width="1"/>
+  <rect x="10" y="5" width="4" height="4" fill="#c0c0c0" stroke="#808080" stroke-width="1"/>
+  <rect x="15" y="5" width="4" height="4" fill="#c0c0c0" stroke="#808080" stroke-width="1"/>
+  <rect x="20" y="5" width="4" height="4" fill="#c0c0c0" stroke="#808080" stroke-width="1"/>
+  <rect x="25" y="5" width="4" height="4" fill="#cc0000" stroke="#808080" stroke-width="1"/>
+  <rect x="5" y="10" width="4" height="4" fill="#c0c0c0" stroke="#808080" stroke-width="1"/>
+  <rect x="10" y="10" width="4" height="4" fill="#c0c0c0" stroke="#808080" stroke-width="1"/>
+  <rect x="15" y="10" width="4" height="4" fill="#c0c0c0" stroke="#808080" stroke-width="1"/>
+  <rect x="20" y="10" width="4" height="4" fill="#cc0000" stroke="#808080" stroke-width="1"/>
+  <rect x="25" y="10" width="4" height="4" fill="#c0c0c0" stroke="#808080" stroke-width="1"/>
+  <rect x="5" y="15" width="4" height="4" fill="#c0c0c0" stroke="#808080" stroke-width="1"/>
+  <rect x="10" y="15" width="4" height="4" fill="#cc0000" stroke="#808080" stroke-width="1"/>
+  <rect x="15" y="15" width="4" height="4" fill="#222" stroke="#808080" stroke-width="1"/>
+  <rect x="20" y="15" width="4" height="4" fill="#c0c0c0" stroke="#808080" stroke-width="1"/>
+  <rect x="25" y="15" width="4" height="4" fill="#c0c0c0" stroke="#808080" stroke-width="1"/>
+  <rect x="5" y="20" width="4" height="4" fill="#c0c0c0" stroke="#808080" stroke-width="1"/>
+  <rect x="10" y="20" width="4" height="4" fill="#c0c0c0" stroke="#808080" stroke-width="1"/>
+  <rect x="15" y="20" width="4" height="4" fill="#c0c0c0" stroke="#808080" stroke-width="1"/>
+  <rect x="20" y="20" width="4" height="4" fill="#cc0000" stroke="#808080" stroke-width="1"/>
+  <rect x="25" y="20" width="4" height="4" fill="#c0c0c0" stroke="#808080" stroke-width="1"/>
+  <rect x="5" y="25" width="4" height="4" fill="#c0c0c0" stroke="#808080" stroke-width="1"/>
+  <rect x="10" y="25" width="4" height="4" fill="#cc0000" stroke="#808080" stroke-width="1"/>
+  <rect x="15" y="25" width="4" height="4" fill="#c0c0c0" stroke="#808080" stroke-width="1"/>
+  <rect x="20" y="25" width="4" height="4" fill="#c0c0c0" stroke="#808080" stroke-width="1"/>
+  <rect x="25" y="25" width="4" height="4" fill="#c0c0c0" stroke="#808080" stroke-width="1"/>
+</svg></div>
+    <div class="icon-label">Minesweeper</div>
+  </div>
+
+  <div class="desk-icon" style="top:290px;right:20px;" ondblclick="openTerminal()" onclick="selectIcon(this)">
+    <div class="icon-img"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" shape-rendering="crispEdges">
+  <rect x="3" y="5" width="30" height="24" fill="#111" stroke="#000" stroke-width="1"/>
+  <rect x="3" y="5" width="30" height="1" fill="#333"/>
+  <rect x="3" y="5" width="1" height="24" fill="#333"/>
+  <rect x="3" y="5" width="30" height="3" fill="#333"/>
+  <rect x="5" y="6" width="3" height="2" fill="#ff6060"/>
+  <rect x="9" y="6" width="3" height="2" fill="#ffcc00"/>
+  <rect x="13" y="6" width="3" height="2" fill="#00cc44"/>
+  <rect x="6" y="12" width="2" height="1" fill="#33ff33"/>
+  <rect x="8" y="12" width="1" height="1" fill="#33ff33"/>
+  <rect x="9" y="13" width="8" height="1" fill="#33ff33"/>
+  <rect x="6" y="15" width="14" height="1" fill="#33ff33"/>
+  <rect x="6" y="18" width="10" height="1" fill="#33ff33"/>
+  <rect x="16" y="18" width="1" height="3" fill="#33ff33"/>
+  <rect x="6" y="21" width="4" height="1" fill="#33ff33"/>
+  <rect x="3" y="29" width="30" height="2" fill="#444" stroke="#000" stroke-width="1"/>
+</svg></div>
+    <div class="icon-label">Terminal</div>
+  </div>
+
+  <div class="desk-icon" style="top:470px;left:20px;" ondblclick="showTrash()" onclick="selectIcon(this)">
+    <div class="icon-img"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" shape-rendering="crispEdges">
+  <!-- lid -->
+  <rect x="8" y="6" width="20" height="4" fill="#c0c0c0" stroke="#000" stroke-width="1"/>
+  <rect x="8" y="6" width="20" height="1" fill="#fff"/>
+  <!-- handle -->
+  <rect x="14" y="4" width="8" height="3" fill="#a0a0a0" stroke="#000" stroke-width="1"/>
+  <rect x="15" y="4" width="6" height="1" fill="#d0d0d0"/>
+  <!-- can body -->
+  <rect x="10" y="10" width="16" height="20" fill="#d4d0c8" stroke="#000" stroke-width="1"/>
+  <rect x="10" y="10" width="16" height="1" fill="#fff"/>
+  <rect x="10" y="10" width="1" height="20" fill="#fff"/>
+  <rect x="10" y="29" width="16" height="1" fill="#808080"/>
+  <rect x="25" y="10" width="1" height="20" fill="#808080"/>
+  <!-- stripes -->
+  <rect x="14" y="13" width="1" height="14" fill="#808080"/>
+  <rect x="17" y="13" width="1" height="14" fill="#808080"/>
+  <rect x="20" y="13" width="1" height="14" fill="#808080"/>
+</svg></div>
+    <div class="icon-label">Trash</div>
+  </div>
+
+  <!-- Sticky Note -->
+  <div id="sticky">
+    <div class="sticky-title">
+      🗒 Groceries
+      <span style="cursor:pointer;font-size:10px;" onclick="toggleSticky()">✕</span>
+    </div>
+    <div class="sticky-body">
+      <div style="font-size:10px;color:#c00;font-style:italic;margin-bottom:6px;border-bottom:1px solid #c8c800;padding-bottom:4px;">⚠️ this is my actual grocery list, don't check off!!</div>
+      <ul id="sticky-list">
+        <li onclick="toggleCheck(this)">Milk</li>
+        <li onclick="toggleCheck(this)">Eggs</li>
+        <li onclick="toggleCheck(this)">Bread</li>
+        <li onclick="toggleCheck(this)">Orange Juice</li>
+        <li onclick="toggleCheck(this)">Cheese</li>
+        <li onclick="toggleCheck(this)">Apples</li>
+        <li onclick="toggleCheck(this)" class="sticky-checked">Coffee ☕</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ABOUT ME WINDOW -->
+  <div class="window" id="win-about" style="width:400px;height:330px;top:60px;left:120px;">
+    <div class="win-titlebar" onmousedown="startDrag(event,'win-about')">
+      <div class="win-btn win-close" onclick="closeWin('win-about')"></div>
+      <div class="win-btn win-minimize" onclick="minimizeWin('win-about')"></div>
+      <div class="win-btn win-maximize" onclick="maximizeWin('win-about')"></div>
+      <div class="stripe"></div>
+      <div class="win-title">About Me</div>
+      <div class="stripe"></div>
+    </div>
+    <div class="win-content">
+      <div class="about-header">
+        <div class="about-avatar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" shape-rendering="crispEdges">
+  <!-- monitor body -->
+  <rect x="4" y="4" width="28" height="20" fill="#d4d0c8" stroke="#000" stroke-width="1"/>
+  <!-- screen bezel -->
+  <rect x="6" y="6" width="24" height="16" fill="#000080"/>
+  <!-- highlight top-left -->
+  <rect x="4" y="4" width="28" height="1" fill="#fff"/>
+  <rect x="4" y="4" width="1" height="20" fill="#fff"/>
+  <!-- shadow bottom-right -->
+  <rect x="4" y="23" width="28" height="1" fill="#404040"/>
+  <rect x="31" y="4" width="1" height="20" fill="#404040"/>
+  <!-- face on screen -->
+  <rect x="13" y="10" width="2" height="2" fill="#fff"/>
+  <rect x="21" y="10" width="2" height="2" fill="#fff"/>
+  <rect x="12" y="15" width="1" height="1" fill="#fff"/>
+  <rect x="13" y="16" width="10" height="1" fill="#fff"/>
+  <rect x="23" y="15" width="1" height="1" fill="#fff"/>
+  <!-- stand neck -->
+  <rect x="15" y="24" width="6" height="3" fill="#a0a0a0" stroke="#000" stroke-width="1"/>
+  <!-- base -->
+  <rect x="10" y="27" width="16" height="3" fill="#c0c0c0" stroke="#000" stroke-width="1"/>
+  <rect x="10" y="27" width="16" height="1" fill="#fff"/>
+</svg></div>
+        <div>
+          <div class="about-name">Nandar Ko Ko Lynn</div>
+          <div class="about-title">CS Graduate &amp; Apple Retail Technician</div>
+          <div class="about-title" style="margin-top:2px;">📍 Perth, WA</div>
+        </div>
+      </div>
+      <div class="about-sep"></div>
+      <div class="about-bio">
+        Computer Science graduate who treats tech like a full-stack problem — from cables and servers all the way up to APIs, data, and UI. Currently working at Apple Retail, where I debug real-world chaos daily. I cover everything from A+ fundamentals and networking to distributed systems, robotics, and modern web development.
+      </div>
+      <div class="about-sep"></div>
+      <div style="font-size:11px;color:#555;">Skills:</div>
+      <div style="font-size:11px;margin-top:4px;line-height:2;">
+        JavaScript &nbsp;▪&nbsp; React &nbsp;▪&nbsp; Node.js &nbsp;▪&nbsp;
+        Python &nbsp;▪&nbsp; Networking &nbsp;▪&nbsp; A+ &nbsp;▪&nbsp; Robotics &nbsp;▪&nbsp; Git
+      </div>
+      <div class="about-links">
+        <a class="about-link" href="https://github.com/Nandar-Lynn" target="_blank">GitHub 🐙</a>
+        <a class="about-link" href="https://linkedin.com/in/nandar-ko-ko-lynn" target="_blank">LinkedIn 💼</a>
+        <a class="about-link" onclick="doEmail()">Mail ✉</a>
+        <a class="about-link" onclick="showResume()">Résumé 📄</a>
+      </div>
+    </div>
+    <div class="win-infobar">
+      <span>MacOS 9 Portfolio v1.0</span>
+    </div>
+  </div>
+
+  <!-- PROJECTS WINDOW -->
+  <div class="window" id="win-projects" style="width:460px;height:300px;top:80px;left:180px;">
+    <div class="win-titlebar" onmousedown="startDrag(event,'win-projects')">
+      <div class="win-btn win-close" onclick="closeWin('win-projects')"></div>
+      <div class="win-btn win-minimize" onclick="minimizeWin('win-projects')"></div>
+      <div class="win-btn win-maximize" onclick="maximizeWin('win-projects')"></div>
+      <div class="stripe"></div>
+      <div class="win-title">Projects 📁</div>
+      <div class="stripe"></div>
+    </div>
+    <div class="projects-toolbar">
+      <button class="toolbar-btn">⬅</button>
+      <button class="toolbar-btn">➡</button>
+    </div>
+    <div class="finder-path">📁 Hard Disk &rsaquo; Users &rsaquo; nandar &rsaquo; Projects</div>
+    <div class="win-content" style="padding:0;">
+      <div class="proj-grid" id="proj-grid"></div>
+    </div>
+    <div class="win-infobar">
+      <span id="proj-count">1 item</span><span>|</span><span>27.3 MB available</span>
+    </div>
+  </div>
+
+  <!-- RESUME WINDOW -->
+  <div class="window" id="win-resume" style="width:520px;height:520px;top:60px;left:160px;">
+    <div class="win-titlebar" onmousedown="startDrag(event,'win-resume')">
+      <div class="win-btn win-close" onclick="closeWin('win-resume')"></div>
+      <div class="win-btn win-minimize" onclick="minimizeWin('win-resume')"></div>
+      <div class="win-btn win-maximize" onclick="maximizeWin('win-resume')"></div>
+      <div class="stripe"></div>
+      <div class="win-title">Nandar_Lynn_Portfolio_Resume.pdf</div>
+      <div class="stripe"></div>
+    </div>
+    <div class="projects-toolbar">
+      <button class="toolbar-btn" onclick="printResume()">🖨 Print</button>
+      <button class="toolbar-btn" onclick="downloadResume()">⬇ Download PDF</button>
+    </div>
+    <div class="win-content" id="resume-win-content">
+      <div class="resume-content" id="resume-printable" style="background:#fff;padding:16px 20px;">
+
+        <!-- Header -->
+        <div style="text-align:center;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #222;">
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:22px;font-weight:bold;letter-spacing:2px;color:#111;">NANDAR KO KO LYNN</div>
+          <div style="font-family:Arial,sans-serif;font-size:11px;color:#444;margin-top:5px;line-height:1.8;">
+            50B Pollock Street, Bentley WA 6102 &nbsp;·&nbsp; +61 404 565 009 &nbsp;·&nbsp; nandarkokolynn@gmail.com
+          </div>
+          <div style="font-family:Arial,sans-serif;font-size:11px;color:#444;">
+            linkedin.com/in/nandar-ko-ko-lynn &nbsp;·&nbsp; github.com/Nandar-Lynn
+          </div>
+        </div>
+
+        <!-- Technical Skills -->
+        <div class="resume-section">
+          <h3>Technical Skills</h3>
+          <div class="resume-skills">
+            <div class="resume-skill-row"><b>Languages:</b>&nbsp; Java, Kotlin, Python, C, JavaScript (ES6+), SQL, Bash, HTML/CSS</div>
+            <div class="resume-skill-row"><b>Backend &amp; Infrastructure:</b>&nbsp; RESTful APIs, Distributed Systems, WebSockets, Redis, Docker, Git, Windows Server, ADDS/DNS/DHCP</div>
+            <div class="resume-skill-row"><b>Tools &amp; Methods:</b>&nbsp; OpenCV, Gemini API (LLMs), NLP Pipelines, Figma, User Research, Agile Methodology</div>
+          </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="resume-section">
+          <h3>Professional Experience</h3>
+
+          <div class="resume-item">
+            <div class="ri-header">
+              <strong>Specialist &mdash; Apple</strong>
+              <span>Aug 2025 – Present &nbsp;|&nbsp; Perth, WA</span>
+            </div>
+            <ul>
+              <li>Championed personalised technical solutions for 100+ customers weekly, maintaining 90% Net Promoter Score by diagnosing complex hardware/software root causes.</li>
+              <li>Resolved 10–15 critical system escalations daily using visual telemetry and diagnostic suites to reduce recurring support visits.</li>
+              <li>Exceeded key monthly revenue metrics by 15% through data-driven customer discovery and consultative selling.</li>
+            </ul>
+          </div>
+
+          <div class="resume-item">
+            <div class="ri-header">
+              <strong>Branch Manager &mdash; Gyu-En Yakiniku Restaurant</strong>
+              <span>Sep 2023 – Jan 2025 &nbsp;|&nbsp; Perth, WA</span>
+            </div>
+            <ul>
+              <li>Directed operational workflows for a cross-functional team of 8, achieving 25% surge in customer satisfaction and 30% increase in staff retention.</li>
+              <li>Cut critical stockout incidents by 50% through rigorous daily audits and a predictive ordering ledger.</li>
+            </ul>
+          </div>
+
+          <div class="resume-item">
+            <div class="ri-header">
+              <strong>Research Assistant &mdash; Curtin University, School of Nursing</strong>
+              <span>Dec 2022 – Sep 2023 &nbsp;|&nbsp; Perth, WA</span>
+            </div>
+            <ul>
+              <li>Classified qualitative data from 100+ participants with 99% accuracy, accelerating structured data reporting for the academic research group.</li>
+              <li>Led 50+ multilingual research interviews as lead interpreter, translating clinical terminology in real-time.</li>
+            </ul>
+          </div>
+
+          <div class="resume-item">
+            <div class="ri-header">
+              <strong>IT Infrastructure Intern &mdash; BIM Trainings</strong>
+              <span>Jun – Dec 2020 &nbsp;|&nbsp; Yangon, Myanmar</span>
+            </div>
+            <ul>
+              <li>Installed and configured Active Directory, DNS, and DHCP on Windows Server, maintaining 100% operational uptime for training lab networks.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="resume-section">
+          <h3>Education</h3>
+          <div class="resume-item">
+            <div class="ri-header">
+              <strong>Bachelor of Computing &mdash; Curtin University</strong>
+              <span>2022 – 2025 &nbsp;|&nbsp; Perth, WA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leadership -->
+        <div class="resume-section">
+          <h3>Leadership &amp; Community</h3>
+          <div class="resume-item">
+            <ul>
+              <li><b>STEM Study Tutor, Curtin University</b> &mdash; Mentored cohorts of 10+ students per session, improving average pass marks in core computer networking modules.</li>
+              <li><b>Event Volunteer, StudyPerth</b> &mdash; Engaged with 200+ international students during cultural transition exhibitions, providing logistical and community orientation support.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- References -->
+        <div class="resume-section">
+          <h3>References</h3>
+          <div class="resume-ref-grid">
+            <div class="resume-ref-card">
+              <div class="ref-name">Aaron Shane</div>
+              <div class="ref-role">Product Zone Expert, Apple</div>
+              <div class="ref-contact">Aarons_23@apple.com<br>+61 421 772 735</div>
+            </div>
+            <div class="resume-ref-card">
+              <div class="ref-name">Aung Zin Moe</div>
+              <div class="ref-role">Student Ambassador, StudyPerth</div>
+              <div class="ref-contact">eddie.moe@studyperth.com.au<br>+61 422 827 978</div>
+            </div>
+            <div class="resume-ref-card">
+              <div class="ref-name">Chan Nyein Soe</div>
+              <div class="ref-role">IT Officer, Curtin / McDonald's Shift Manager</div>
+              <div class="ref-contact">chan.soe@curtin.edu.au<br>+61 433 954 534</div>
+            </div>
+            <div class="resume-ref-card">
+              <div class="ref-name">Lwin Lwin Khaing</div>
+              <div class="ref-role">Owner, Gyu-En Yakiniku Restaurant</div>
+              <div class="ref-contact">+61 452 399 220</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── CALCULATOR WINDOW ─── -->
+  <div class="window" id="win-calc" style="width:240px;height:320px;top:80px;left:300px;">
+    <div class="win-titlebar" onmousedown="startDrag(event,'win-calc')">
+      <div class="win-btn win-close" onclick="closeWin('win-calc')"></div>
+      <div class="win-btn win-minimize" onclick="minimizeWin('win-calc')"></div>
+      <div class="win-btn win-maximize" onclick="maximizeWin('win-calc')"></div>
+      <div class="stripe"></div>
+      <div class="win-title">Calculator</div>
+      <div class="stripe"></div>
+    </div>
+    <div class="win-content" style="padding:0;background:#c0c0c0;">
+      <div id="calc-display" style="background:#99cc66;border:2px inset #808080;margin:8px;padding:6px 10px;font-family:monospace;font-size:22px;text-align:right;color:#111;min-height:38px;letter-spacing:1px;image-rendering:pixelated;">0</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:0 8px 8px;">
+        <button class="calc-btn" style="grid-column:span 2;background:#cc9900;" onclick="calcClear()">C</button>
+        <button class="calc-btn" onclick="calcOp('%')">%</button>
+        <button class="calc-btn" style="background:#cc6600;" onclick="calcOp('/')">÷</button>
+        <button class="calc-btn" onclick="calcNum('7')">7</button>
+        <button class="calc-btn" onclick="calcNum('8')">8</button>
+        <button class="calc-btn" onclick="calcNum('9')">9</button>
+        <button class="calc-btn" style="background:#cc6600;" onclick="calcOp('*')">×</button>
+        <button class="calc-btn" onclick="calcNum('4')">4</button>
+        <button class="calc-btn" onclick="calcNum('5')">5</button>
+        <button class="calc-btn" onclick="calcNum('6')">6</button>
+        <button class="calc-btn" style="background:#cc6600;" onclick="calcOp('-')">−</button>
+        <button class="calc-btn" onclick="calcNum('1')">1</button>
+        <button class="calc-btn" onclick="calcNum('2')">2</button>
+        <button class="calc-btn" onclick="calcNum('3')">3</button>
+        <button class="calc-btn" style="background:#cc6600;grid-row:span 2;" onclick="calcOp('+')">+</button>
+        <button class="calc-btn" style="grid-column:span 2;" onclick="calcNum('0')">0</button>
+        <button class="calc-btn" onclick="calcNum('.')">.</button>
+        <button class="calc-btn" style="background:#cc0000;" onclick="calcEquals()">=</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SNAKE WINDOW ─── -->
+  <div class="window" id="win-snake" style="width:360px;height:420px;top:60px;left:340px;">
+    <div class="win-titlebar" onmousedown="startDrag(event,'win-snake')">
+      <div class="win-btn win-close" onclick="closeWin('win-snake');snakeStop()"></div>
+      <div class="win-btn win-minimize" onclick="minimizeWin('win-snake');snakeStop()"></div>
+      <div class="win-btn win-maximize" onclick="maximizeWin('win-snake')"></div>
+      <div class="stripe"></div>
+      <div class="win-title">🐍 Snake</div>
+      <div class="stripe"></div>
+    </div>
+    <div class="win-content" style="padding:0;background:#111;display:flex;flex-direction:column;align-items:center;gap:0;">
+      <div style="display:flex;justify-content:space-between;width:100%;padding:4px 8px;background:#222;color:#0f0;font-family:monospace;font-size:12px;">
+        <span>SCORE: <b id="snake-score">0</b></span>
+        <span>HI: <b id="snake-hi">0</b></span>
+        <span id="snake-status" style="color:#ff0;">PRESS SPACE</span>
+      </div>
+      <canvas id="snake-canvas" width="320" height="320" style="display:block;border:2px solid #333;image-rendering:pixelated;"></canvas>
+      <div style="color:#555;font-family:monospace;font-size:10px;padding:4px;">Arrow Keys / WASD to move · Space to start</div>
+    </div>
+  </div>
+
+  <!-- ─── MINESWEEPER WINDOW ─── -->
+  <div class="window" id="win-bomb" style="width:340px;height:420px;top:70px;left:380px;">
+    <div class="win-titlebar" onmousedown="startDrag(event,'win-bomb')">
+      <div class="win-btn win-close" onclick="closeWin('win-bomb')"></div>
+      <div class="win-btn win-minimize" onclick="minimizeWin('win-bomb')"></div>
+      <div class="win-btn win-maximize" onclick="maximizeWin('win-bomb')"></div>
+      <div class="stripe"></div>
+      <div class="win-title">💣 Minesweeper</div>
+      <div class="stripe"></div>
+    </div>
+    <div class="win-content" style="padding:0;background:#c0c0c0;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:#c0c0c0;border-bottom:2px solid;border-color:#fff #808080 #808080 #fff;">
+        <div style="background:#111;color:#f00;font-family:monospace;font-size:18px;padding:2px 6px;border:2px inset #808080;min-width:42px;text-align:center;" id="bomb-count">010</div>
+        <button onclick="bombInit()" style="font-size:18px;padding:2px 8px;font-family:var(--chicago);border:2px solid;border-color:#fff #808080 #808080 #fff;background:#c0c0c0;cursor:pointer;" id="bomb-face">🙂</button>
+        <div style="background:#111;color:#f00;font-family:monospace;font-size:18px;padding:2px 6px;border:2px inset #808080;min-width:42px;text-align:center;" id="bomb-timer">000</div>
+      </div>
+      <div id="bomb-grid" style="display:grid;grid-template-columns:repeat(9,1fr);gap:0;padding:8px;"></div>
+    </div>
+  </div>
+
+  <!-- ABOUT THIS PORTFOLIO WINDOW -->
+  <div class="window" id="win-about-portfolio" style="width:380px;height:280px;top:120px;left:260px;">
+    <div class="win-titlebar" onmousedown="startDrag(event,'win-about-portfolio')">
+      <div class="win-btn win-close" onclick="closeWin('win-about-portfolio')"></div>
+      <div class="win-btn win-minimize" onclick="minimizeWin('win-about-portfolio')"></div>
+      <div class="win-btn win-maximize" onclick="maximizeWin('win-about-portfolio')"></div>
+      <div class="stripe"></div>
+      <div class="win-title">About This Portfolio</div>
+      <div class="stripe"></div>
+    </div>
+    <div class="win-content">
+      <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;">
+        <div style="font-size:40px;line-height:1;flex-shrink:0;">🖥️</div>
+        <div>
+          <div style="font-size:16px;font-weight:bold;">Nandar's Portfolio</div>
+          <div style="font-size:11px;color:#555;">MacOS 9 Edition &nbsp;·&nbsp; Version 1.0</div>
+          <div style="font-size:11px;color:#555;margin-top:2px;">Built with HTML, CSS &amp; Vanilla JS</div>
+        </div>
+      </div>
+      <div class="about-sep"></div>
+      <div style="font-size:12px;line-height:1.8;color:#222;">
+        This site is a nostalgic tribute to Apple's classic <strong>Mac OS 9</strong> — the operating system that defined an era of personal computing. Every pixel, every outset border, and every dithered desktop tile is a love letter to the aesthetics of the late 90s.
+      </div>
+      <div style="font-size:12px;line-height:1.8;color:#222;margin-top:8px;">
+        Features include draggable windows, a boot sequence, login screen, Safari browser, and even a real grocery list sticky note. Pure retro pixel goodness. ✨
+      </div>
+      <div class="about-sep"></div>
+      <div style="font-size:10px;color:#777;text-align:center;">© 2024 Nandar Ko Ko Lynn &nbsp;·&nbsp; No Platinum Card Required</div>
+    </div>
+  </div>
+
+  <!-- SAFARI WINDOW -->
+  <div class="window" id="win-safari" style="width:720px;height:560px;top:50px;left:100px;">
+    <div class="win-titlebar" onmousedown="startDrag(event,'win-safari')">
+      <div class="win-btn win-close" onclick="closeWin('win-safari')"></div>
+      <div class="win-btn win-minimize" onclick="minimizeWin('win-safari')"></div>
+      <div class="win-btn win-maximize" onclick="maximizeWin('win-safari')"></div>
+      <div class="stripe"></div>
+      <div class="win-title" id="safari-title">Safari</div>
+      <div class="stripe"></div>
+    </div>
+    <div class="safari-navbar">
+      <button class="safari-navbtn" id="safari-back" onclick="safariBack()" disabled title="Back">◀</button>
+      <button class="safari-navbtn" id="safari-fwd" onclick="safariForward()" disabled title="Forward">▶</button>
+      <button class="safari-navbtn" onclick="safariRefresh()" title="Refresh">↺</button>
+      <input type="text" id="safari-addressbar" value="nandar://home" readonly />
+      <button id="safari-go" onclick="safariGoAddress()">Go</button>
+    </div>
+    <div class="safari-viewport" id="safari-viewport">
+      <!-- content injected by JS -->
+      <div style="display:flex;align-items:center;justify-content:center;height:100%;color:#888;font-family:var(--chicago);font-size:13px;flex-direction:column;gap:12px;">
+        <div style="font-size:40px;">🧭</div>
+        <div>Welcome to Safari</div>
+        <div style="font-size:11px;">Open a project from the Projects folder to begin.</div>
+      </div>
+    </div>
+    <div class="win-infobar" id="safari-statusbar">
+      <span>Ready</span>
+    </div>
+  </div>
+
+
+  <!-- ─── SYSTEM ALERT TOAST (slides up from bottom) ─── -->
+  <div id="sys-alert" style="
+    display:none;
+    position:fixed;
+    bottom:36px;
+    right:16px;
+    width:360px;
+    z-index:9500;
+    font-family:var(--chicago);
+    font-size:12px;
+    transform:translateY(120px);
+    opacity:0;
+    transition:transform 0.35s ease, opacity 0.35s ease;
+  ">
+    <div style="background:var(--window-bg);border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:3px 3px 0 #000;">
+      <!-- title bar -->
+      <div style="background:#000080;height:20px;display:flex;align-items:center;padding:0 6px;gap:4px;cursor:move;" onmousedown="startDrag(event,'sys-alert-inner')">
+        <div style="width:12px;height:12px;background:#ff6060;border:1px solid #000;cursor:pointer;flex-shrink:0;" onclick="hideSysAlert()"></div>
+        <div style="flex:1;text-align:center;color:#fff;font-size:11px;font-weight:bold;">⚠ SYSTEM ALERT</div>
+      </div>
+      <!-- body -->
+      <div style="padding:14px 16px;">
+        <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;">
+          <div style="font-size:30px;line-height:1;flex-shrink:0;">⚠️</div>
+          <div>
+            <div style="font-weight:bold;font-size:12px;margin-bottom:6px;">Unexpected anomaly detected in portfolio environment.</div>
+            <div style="color:#444;margin-bottom:4px;font-size:11px;">Possible causes:</div>
+            <div style="padding-left:8px;color:#666;line-height:1.9;font-size:11px;">
+              — excessive overengineering<br>
+              — caffeine-driven development<br>
+              — unfinished side projects
+            </div>
+          </div>
+        </div>
+        <div style="background:#f5f5f5;border:1px solid #ccc;padding:7px 10px;margin-bottom:12px;color:#444;font-size:11px;">
+          <b>Recommended action:</b><br>
+          Run <code style="background:#e0e0e0;padding:1px 4px;font-size:10px;">help</code> in terminal to begin diagnostics.
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button onclick="hideSysAlert()" style="padding:3px 14px;font-family:var(--chicago);font-size:11px;border:2px solid;border-color:#fff #404040 #404040 #fff;background:var(--btn-face);cursor:pointer;">Ignore Warning</button>
+          <button onclick="hideSysAlert();openTerminal();" style="padding:3px 14px;font-family:var(--chicago);font-size:11px;border:2px solid;border-color:#fff #404040 #404040 #fff;background:var(--btn-face);cursor:pointer;font-weight:bold;">Debug System</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- ─── TERMINAL WINDOW ─── -->
+  <div class="window" id="win-terminal" style="width:520px;height:380px;top:100px;left:160px;">
+    <div class="win-titlebar" onmousedown="startDrag(event,'win-terminal')">
+      <div class="win-btn win-close" onclick="closeWin('win-terminal')"></div>
+      <div class="win-btn win-minimize" onclick="minimizeWin('win-terminal')"></div>
+      <div class="win-btn win-maximize" onclick="maximizeWin('win-terminal')"></div>
+      <div class="stripe"></div>
+      <div class="win-title">Terminal — nandar@macOS9</div>
+      <div class="stripe"></div>
+    </div>
+    <div style="flex:1;background:#111;overflow-y:auto;padding:10px 14px;font-family:'Courier New',monospace;font-size:12px;color:#33ff33;line-height:1.7;" id="terminal-output"></div>
+    <div style="background:#111;border-top:1px solid #333;display:flex;align-items:center;padding:4px 14px;gap:6px;flex-shrink:0;">
+      <span style="color:#33ff33;font-family:'Courier New',monospace;font-size:12px;">nandar@macOS9:~$</span>
+      <input id="terminal-input" type="text" autocomplete="off" spellcheck="false"
+        style="flex:1;background:transparent;border:none;outline:none;color:#33ff33;font-family:'Courier New',monospace;font-size:12px;caret-color:#33ff33;"
+        onkeydown="terminalKey(event)" placeholder="type a command..." />
+    </div>
+  </div>
+</div><!-- /desktop -->
+
+<!-- TASKBAR -->
+<div id="taskbar">
+  <!-- Left: open window indicators -->
+  <div id="taskbar-left" style="display:flex;align-items:center;gap:3px;flex:1;overflow:hidden;">
+  </div>
+
+  <!-- Right: system tray -->
+  <div id="taskbar-tray" style="display:flex;align-items:center;gap:6px;padding:0 8px;flex-shrink:0;">
+
+    <!-- Volume control -->
+    <div style="position:relative;display:flex;align-items:center;">
+      <button id="tray-vol-btn" class="tray-btn" onclick="toggleVolPanel()" title="Volume">
+        <svg width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="4" width="3" height="6" fill="#000"/>
+          <polygon points="4,4 8,1 8,13 4,10" fill="#000"/>
+          <rect id="vol-wave1" x="9" y="3" width="1" height="8" fill="#000"/>
+          <rect id="vol-wave2" x="11" y="1" width="1" height="12" fill="#000"/>
+          <rect id="vol-x1" x="9" y="4" width="4" height="1" fill="#000" style="display:none;transform-origin:center;transform:rotate(45deg);"/>
+        </svg>
+      </button>
+      <div id="vol-panel" style="display:none;position:absolute;bottom:30px;right:0;
+        background:var(--window-bg);border:2px solid;border-color:#fff #404040 #404040 #fff;
+        box-shadow:2px 2px 0 #000;padding:8px 10px;width:130px;z-index:3000;font-family:var(--chicago);font-size:10px;">
+        <div style="margin-bottom:4px;font-weight:bold;">Volume</div>
+        <input type="range" id="vol-slider" min="0" max="100" value="70"
+          style="width:100%;accent-color:#000080;cursor:pointer;"
+          oninput="setVolume(this.value)"
+          onchange="setVolume(this.value)"/>
+        <div style="display:flex;justify-content:space-between;margin-top:2px;">
+          <span>🔇</span><span id="vol-label">70%</span><span>🔊</span>
+        </div>
+        <div style="margin-top:6px;border-top:1px solid #aaa;padding-top:6px;">
+          <label style="display:flex;align-items:center;gap:4px;cursor:pointer;">
+            <input type="checkbox" id="mute-chk" onchange="toggleMute(this.checked)"/> Mute
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- WiFi indicator -->
+    <div class="tray-btn" title="WiFi: Connected" style="cursor:default;">
+      <svg width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="10" width="2" height="2" fill="#000"/>
+        <path d="M3,7 Q7,3 11,7" stroke="#000" stroke-width="1.5" fill="none"/>
+        <path d="M1,5 Q7,0 13,5" stroke="#000" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+
+    <!-- Battery indicator -->
+    <div class="tray-btn" id="tray-battery" title="Battery" style="cursor:default;">
+      <svg id="battery-svg" width="20" height="12" viewBox="0 0 20 12" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="1" width="17" height="10" rx="0" fill="none" stroke="#000" stroke-width="1.5"/>
+        <rect x="17" y="4" width="2" height="4" fill="#000"/>
+        <rect id="bat-fill" x="1.5" y="2.5" width="14" height="7" fill="#000"/>
+      </svg>
+    </div>
+
+    <div class="task-sep"></div>
+    <span id="taskbar-clock" style="font-size:11px;white-space:nowrap;padding:0 2px;">12:00 PM</span>
+  </div>
+</div>
+
+<!-- DIALOG -->
+<div id="dialog">
+  <div class="dialog-box">
+    <div class="dialog-icon" id="dialog-icon">⚠️</div>
+    <div class="dialog-msg" id="dialog-msg">Message</div>
+    <div class="dialog-btns">
+      <button class="dialog-btn primary" id="dialog-ok" onclick="closeDialog(true)">OK</button>
+      <button class="dialog-btn" id="dialog-cancel" onclick="closeDialog(false)" style="display:none">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// IMAGE DATA (embedded)
+// ══════════════════════════════════════════
+const IMG_GIF = 'GIFPLACEHOLDER';
+const IMG_JPG = 'JPGPLACEHOLDER';
+
+// ══════════════════════════════════════════
+// PROJECTS DATA
+// ══════════════════════════════════════════
+const PROJECTS = [
+  {
+    name: 'SOTQ',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" shape-rendering="crispEdges">
+  <!-- cartridge body -->
+  <rect x="5" y="4" width="26" height="24" fill="#2a2a2a" stroke="#000" stroke-width="1"/>
+  <rect x="5" y="4" width="26" height="1" fill="#555"/>
+  <rect x="5" y="4" width="1" height="24" fill="#555"/>
+  <!-- label area -->
+  <rect x="7" y="7" width="22" height="14" fill="#cc2200" stroke="#000" stroke-width="1"/>
+  <rect x="7" y="7" width="22" height="1" fill="#ff4422"/>
+  <!-- S pixel letter -->
+  <rect x="10" y="10" width="4" height="1" fill="#fff"/>
+  <rect x="10" y="11" width="1" height="1" fill="#fff"/>
+  <rect x="10" y="12" width="4" height="1" fill="#fff"/>
+  <rect x="13" y="13" width="1" height="1" fill="#fff"/>
+  <rect x="10" y="14" width="4" height="1" fill="#fff"/>
+  <!-- Q pixel letter -->
+  <rect x="17" y="10" width="4" height="1" fill="#fff"/>
+  <rect x="16" y="11" width="1" height="3" fill="#fff"/>
+  <rect x="20" y="11" width="1" height="3" fill="#fff"/>
+  <rect x="17" y="14" width="4" height="1" fill="#fff"/>
+  <rect x="19" y="13" width="2" height="2" fill="#fff"/>
+  <!-- connector teeth -->
+  <rect x="8" y="28" width="3" height="4" fill="#888" stroke="#000" stroke-width="1"/>
+  <rect x="13" y="28" width="3" height="4" fill="#888" stroke="#000" stroke-width="1"/>
+  <rect x="18" y="28" width="3" height="4" fill="#888" stroke="#000" stroke-width="1"/>
+  <rect x="23" y="28" width="3" height="4" fill="#888" stroke="#000" stroke-width="1"/>
+</svg>`,
+    desc: 'Search of the Quest — Emergent Behaviour Game',
+    safariPage: 'sotq'
+  },
+  {
+    name: 'Auto-Car',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" shape-rendering="crispEdges">
+  <!-- car body -->
+  <rect x="3" y="18" width="30" height="10" fill="#1a6699" stroke="#000" stroke-width="1"/>
+  <rect x="3" y="18" width="30" height="1" fill="#4499cc"/>
+  <rect x="3" y="18" width="1" height="10" fill="#4499cc"/>
+  <!-- roof -->
+  <rect x="8" y="12" width="20" height="7" fill="#1a6699" stroke="#000" stroke-width="1"/>
+  <rect x="8" y="12" width="20" height="1" fill="#4499cc"/>
+  <!-- windshield -->
+  <rect x="10" y="13" width="7" height="5" fill="#c8e8ff" stroke="#000" stroke-width="1"/>
+  <!-- rear window -->
+  <rect x="19" y="13" width="7" height="5" fill="#c8e8ff" stroke="#000" stroke-width="1"/>
+  <!-- wheels -->
+  <rect x="5" y="26" width="8" height="6" rx="0" fill="#111" stroke="#000" stroke-width="1"/>
+  <rect x="6" y="27" width="6" height="4" fill="#444"/>
+  <rect x="8" y="28" width="2" height="2" fill="#888"/>
+  <rect x="23" y="26" width="8" height="6" fill="#111" stroke="#000" stroke-width="1"/>
+  <rect x="24" y="27" width="6" height="4" fill="#444"/>
+  <rect x="26" y="28" width="2" height="2" fill="#888"/>
+  <!-- headlight -->
+  <rect x="29" y="20" width="3" height="3" fill="#ffe87c" stroke="#000" stroke-width="1"/>
+  <!-- tail light -->
+  <rect x="4" y="20" width="3" height="3" fill="#cc2200" stroke="#000" stroke-width="1"/>
+</svg>`,
+    desc: 'Autonomous Vehicle Simulation — Lane Detection & Control',
+    safariPage: 'autocar'
+  },
+  {
+    name: 'LexiAI',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" shape-rendering="crispEdges">
+  <!-- bubble body -->
+  <rect x="4" y="4" width="26" height="20" fill="#e8f4ff" stroke="#000" stroke-width="1"/>
+  <rect x="4" y="4" width="26" height="1" fill="#fff"/>
+  <rect x="4" y="4" width="1" height="20" fill="#fff"/>
+  <rect x="4" y="23" width="26" height="1" fill="#808080"/>
+  <rect x="29" y="4" width="1" height="20" fill="#808080"/>
+  <!-- tail pointing down-left -->
+  <rect x="8" y="24" width="3" height="2" fill="#e8f4ff" stroke="#000" stroke-width="1"/>
+  <rect x="7" y="26" width="3" height="2" fill="#e8f4ff" stroke="#000" stroke-width="1"/>
+  <rect x="8" y="24" width="1" height="4" fill="#fff"/>
+  <!-- text lines -->
+  <rect x="8" y="9" width="18" height="2" fill="#000080"/>
+  <rect x="8" y="13" width="14" height="2" fill="#000080"/>
+  <rect x="8" y="17" width="16" height="2" fill="#000080"/>
+  <!-- AI sparkle dot -->
+  <rect x="25" y="8" width="2" height="2" fill="#cc8800"/>
+  <rect x="24" y="9" width="1" height="1" fill="#cc8800"/>
+  <rect x="27" y="9" width="1" height="1" fill="#cc8800"/>
+  <rect x="25" y="11" width="2" height="1" fill="#cc8800"/>
+</svg>`,
+    desc: 'Language Learning UX Concept — HCI Figma Project',
+    safariPage: 'lexiai'
+  },
+  {
+    name: 'NextRole',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" shape-rendering="crispEdges">
+  <!-- clipboard body -->
+  <rect x="6" y="8" width="24" height="26" fill="#fff" stroke="#000" stroke-width="1"/>
+  <rect x="6" y="8" width="24" height="1" fill="#fff"/>
+  <rect x="6" y="8" width="1" height="26" fill="#fff"/>
+  <rect x="6" y="33" width="24" height="1" fill="#808080"/>
+  <rect x="29" y="8" width="1" height="26" fill="#808080"/>
+  <!-- clip at top -->
+  <rect x="13" y="5" width="10" height="5" fill="#c0c0c0" stroke="#000" stroke-width="1"/>
+  <rect x="15" y="3" width="6" height="3" fill="#a0a0a0" stroke="#000" stroke-width="1"/>
+  <rect x="13" y="5" width="10" height="1" fill="#e0e0e0"/>
+  <!-- check lines -->
+  <rect x="10" y="14" width="16" height="1" fill="#808080"/>
+  <rect x="10" y="18" width="16" height="1" fill="#808080"/>
+  <rect x="10" y="22" width="16" height="1" fill="#808080"/>
+  <rect x="10" y="26" width="10" height="1" fill="#808080"/>
+  <!-- green checkmark -->
+  <rect x="22" y="24" width="2" height="2" fill="#009900"/>
+  <rect x="24" y="22" width="2" height="2" fill="#009900"/>
+  <rect x="20" y="26" width="2" height="2" fill="#009900"/>
+</svg>`,
+    desc: 'Resume Intelligence Pipeline — Python + LLMs',
+    safariPage: 'nextrole'
+  }
+];
+
+// ══════════════════════════════════════════
+// SAFARI PAGES
+// ══════════════════════════════════════════
+const SAFARI_PAGES = {
+  home: {
+    title: 'Safari — Home',
+    address: 'nandar://home',
+    html: `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#888;font-family:var(--chicago);font-size:13px;flex-direction:column;gap:12px;"><div style="font-size:40px;">🧭</div><div>Welcome to Safari</div><div style="font-size:11px;">Open a project from the Projects folder to begin.</div></div>`
+  },
+  rickroll: {
+    title: 'Employment Contract — Loading...',
+    address: 'nandar://contract/employment',
+    html: `<div id="rr-wrap" style="background:#111;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-family:'Courier New',monospace;color:#33ff33;padding:20px;text-align:center;box-sizing:border-box;">
+      <div id="rr-loader">
+        <div style="font-size:13px;letter-spacing:1px;margin-bottom:8px;">⚙ COMPILING EMPLOYMENT CONTRACT</div>
+        <div style="font-size:11px;color:#888;margin-bottom:12px;">nandar://contract/employment</div>
+        <div style="width:280px;height:12px;background:#222;border:1px solid #333;margin:0 auto 10px;">
+          <div id="rr-bar" style="height:100%;width:0%;background:#33ff33;transition:width 0.4s linear;"></div>
+        </div>
+        <div id="rr-msg" style="font-size:11px;color:#aaa;">Initialising...</div>
+      </div>
+      <div id="rr-player" style="display:none;width:100%;height:100%;position:absolute;top:0;left:0;background:#000;">
+        <div style="position:absolute;top:6px;right:8px;z-index:10;">
+          <button onclick="closeRickroll()" style="background:#ff6060;border:1px solid #000;color:#000;font-family:var(--chicago);font-size:10px;padding:2px 8px;cursor:pointer;font-weight:bold;">✕ Close</button>
+        </div>
+      </div>
+    </div>`
+  },
+  sotq: {
+    title: 'SOTQ — Emergent Behaviour Game System',
+    address: 'nandar://projects/sotq',
+    html: `
+    <div class="proj-page">
+      <h1>SOTQ (Search of the Quest) — Emergent Behaviour Game System</h1>
+      <div class="tech-tags">
+        <span class="tech-tag">Kotlin</span>
+        <span class="tech-tag">Ktor</span>
+        <span class="tech-tag">WebSockets</span>
+        <span class="tech-tag">Redis</span>
+      </div>
+
+      <h2>The Story</h2>
+      <p>This was my final year capstone project — built over 6 months with a team of 8 people for the Computing unit coordinator. We built a living simulation environment to demonstrate emergent behavior instead of hardcoded logic.</p>
+
+      <h2>What We Built</h2>
+      <p>A multiplayer game server where entities react to the environment, respond to traits/context, and change behavior via runtime scripts. Includes live multiplayer, in-game chat, and real-time world updates.</p>
+
+      <h2>My Contribution</h2>
+      <ul>
+        <li>Server architecture using Kotlin + Ktor.</li>
+        <li>Entity system design (Inheritance for players, NPCs, objects).</li>
+        <li>Region-based world processing for scalability.</li>
+        <li>Real-time networking via WebSockets/packet-messaging.</li>
+        <li>Live multiplayer chat system.</li>
+      </ul>
+
+      <h2>Team &amp; Collaboration</h2>
+      <p>Worked in a team of 8 across two phases: Planning/Architecture and Full Implementation/Integration. Focused on system stability under real-time load.</p>
+
+      <h2>Gameplay Demo</h2>
+      <div class="proj-media">
+        <img src="media/sotq-gameplay.gif" alt="SOTQ Gameplay GIF" />
+        <div class="proj-media-note">🔒 Source code is private due to university IP restrictions.</div>
+      </div>
+
+      <h2>The Team</h2>
+      <img class="proj-team-photo" src="media/sotq-team.jpg" alt="Group 28 — SOTQ Team Photo" />
+
+      <div>
+        <a class="proj-footer-btn" href="https://tinyurl.com/group28SOTQ" target="_blank">📊 Open Presentation PPT</a>
+      </div>
+    </div>`
+  },
+
+  autocar: {
+    title: 'Auto-Car — Autonomous Vehicle Simulation',
+    address: 'nandar://projects/autocar',
+    html: `
+    <div class="proj-page">
+      <h1>Autonomous Vehicle Simulation</h1>
+      <p style="font-size:13px;color:#444;margin:-4px 0 10px;">A mini self-driving car that can detect lanes and navigate a simulated road environment.</p>
+      <div class="tech-tags">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">Computer Vision</span>
+        <span class="tech-tag">Lane Detection</span>
+        <span class="tech-tag">Control Logic</span>
+        <span class="tech-tag">Simulation</span>
+      </div>
+
+      <h2>About the Project</h2>
+      <p>This was a summer internship project under the Department of Computing, built by a team of 2 people and supervised by the Cyber Security Unit Coordinator.</p>
+      <p>The goal was to build a mini autonomous vehicle system that demonstrates how a self-driving car can perceive road structure and make driving decisions based on lane detection.</p>
+
+      <h2>What It Does</h2>
+      <p>The system simulates a basic autonomous driving setup where a vehicle:</p>
+      <ul>
+        <li>Detects lane markings from input frames</li>
+        <li>Stays within lane boundaries</li>
+        <li>Adjusts steering based on detected lane position</li>
+        <li>Maintains forward movement through a road environment</li>
+      </ul>
+      <p>It's focused on the core idea of how lane detection translates into steering decisions in autonomous systems.</p>
+
+      <h2>My Contribution</h2>
+      <p>I worked on the vision and control pipeline, including:</p>
+      <ul>
+        <li>Lane detection logic using image processing techniques</li>
+        <li>Translating lane position into steering adjustments</li>
+        <li>Designing the control flow for continuous frame-based decision making</li>
+        <li>Structuring the simulation loop for real-time feedback</li>
+      </ul>
+
+      <h2>Demo &amp; Hardware</h2>
+      <div class="proj-media" style="background:#f8f8f8;">
+        <img src="media/autocar-hardware.jpg" alt="Autonomous Vehicle — hardware setup" style="width:100%;display:block;" />
+        <div class="proj-media-note">📷 Physical hardware setup — RC car chassis with mounted sensors &amp; compute unit</div>
+      </div>
+
+      <h2>Demo Videos</h2>
+      <div style="margin-bottom:10px;">
+        <div style="font-family:var(--chicago);font-size:11px;color:#555;margin-bottom:4px;">▶️ Simulation run (output.mp4)</div>
+        <div class="proj-media" style="background:#000;padding:0;">
+          <video controls style="width:100%;display:block;max-height:320px;" preload="metadata">
+            <source src="media/autocar-simulation.mp4" type="video/mp4">
+            Your browser does not support video playback.
+          </video>
+        </div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <div style="font-family:var(--chicago);font-size:11px;color:#555;margin-bottom:4px;">▶️ Hardware demo (autocar.MOV)</div>
+        <div class="proj-media" style="background:#000;padding:0;">
+          <video controls style="width:100%;display:block;max-height:320px;" preload="metadata">
+            <source src="media/autocar-demo.mp4" type="video/mp4">
+            Your browser does not support video playback.
+          </video>
+        </div>
+      </div>
+
+      <h2>Code</h2>
+      <div style="display:flex;align-items:center;gap:10px;margin:8px 0;padding:10px;background:#f5f5f5;border:1px solid #ddd;">
+        <span style="font-size:18px;">🐙</span>
+        <div>
+          <div style="font-family:var(--chicago);font-size:11px;color:#555;margin-bottom:3px;">GitHub Repository</div>
+          <a href="https://github.com/Nandar-Lynn/Autonomous-car" target="_blank" style="font-size:12px;color:#000080;font-family:var(--chicago);">github.com/Nandar-Lynn/Autonomous-car</a>
+        </div>
+      </div>
+    </div>`
+  },
+
+  lexiai: {
+    title: 'LexiAI — Language Learning UX Concept',
+    address: 'nandar://projects/lexiai',
+    html: `
+    <div class="proj-page">
+      <h1>LexiAI — Language Learning UX Concept</h1>
+      <p style="font-size:13px;color:#444;margin:-4px 0 10px;">A language learning app designed to feel like a daily habit, not homework.</p>
+
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;align-items:center;">
+        <span class="tech-tag">UX Design</span>
+        <span class="tech-tag">Figma</span>
+        <span class="tech-tag">User Research</span>
+        <span class="tech-tag">Prototyping</span>
+        <span style="font-family:var(--chicago);font-size:10px;color:#555;margin-left:4px;">Team: 5 people &nbsp;·&nbsp; Unit: Human Computer Interface (HCI)</span>
+      </div>
+
+      <h2>The Idea</h2>
+      <p>Most language apps don't fail because they're bad.</p>
+      <p>They fail because people stop using them.</p>
+      <p>LexiAI was designed around one goal: <strong>make learning feel easy enough to return to every day.</strong></p>
+
+      <h2>What We Explored</h2>
+      <p>Before designing anything, we looked at real users:</p>
+      <ul>
+        <li>Built personas</li>
+        <li>Mapped frustration points</li>
+        <li>Studied why users drop off</li>
+      </ul>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
+        <a href="https://tinyurl.com/LexiAIPersonas" target="_blank" class="proj-footer-btn" style="font-size:11px;padding:4px 12px;">👤 Personas</a>
+        <a href="https://tinyurl.com/LexiAiPainpoints" target="_blank" class="proj-footer-btn" style="font-size:11px;padding:4px 12px;">📍 Pain Points</a>
+      </div>
+      <div style="background:#fffbe6;border-left:3px solid #c8c800;padding:8px 12px;margin:10px 0;font-family:var(--chicago);font-size:12px;">
+        💡 <strong>Insight:</strong> Motivation isn't the problem — consistency is.
+      </div>
+
+      <h2>What We Designed</h2>
+      <p>A lightweight learning experience focused on:</p>
+      <ul>
+        <li>Short daily practice sessions</li>
+        <li>Clean, distraction-free UI</li>
+        <li>Clear progress visibility</li>
+        <li>Personalised learning flow</li>
+        <li>AI-assisted learning concept (adaptive practice idea)</li>
+      </ul>
+
+      <h2>Wireframes / Low-Fi Screens</h2>
+      <div class="proj-media">
+        <img src="media/lexiai-wireframe.png" alt="LexiAI wireframe screens" style="width:100%;display:block;" />
+        <div class="proj-media-note">📐 Full wireframe — Sign up, Home, Lesson, Activities, Chat, Progress, Profile, and mini-game screens</div>
+      </div>
+
+      <h2>Prototype</h2>
+      <p>High-fidelity interactive prototype:</p>
+      <a href="https://tinyurl.com/LexiAIHiFi" target="_blank" class="proj-footer-btn">🎨 Open Hi-Fi Prototype in Figma</a>
+
+      <h2>UX in One Line</h2>
+      <div style="background:#f0f0f0;border:1px solid #ccc;padding:10px 14px;margin:10px 0;font-family:Georgia,serif;font-style:italic;font-size:13px;color:#333;">
+        "Less 'study app', more 'daily check-in that teaches you something'."
+      </div>
+
+      <h2>My Role</h2>
+      <ul>
+        <li>UX research (personas + pain points)</li>
+        <li>User flow design</li>
+        <li>Figma prototyping</li>
+        <li>Refining interaction experience</li>
+      </ul>
+    </div>`
+  },
+
+  nextrole: {
+    title: 'NextRole — Resume Intelligence Pipeline',
+    address: 'nandar://projects/nextrole',
+    html: `
+    <div class="proj-page">
+      <h1>NextRole — Resume Intelligence Pipeline</h1>
+      <p style="font-size:13px;color:#555;margin:-6px 0 12px;font-style:italic;font-family:Georgia,serif;">
+        Stop guessing why you're not getting interviews. Start aligning to the job.
+      </p>
+
+      <div class="tech-tags">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">LLMs (Gemini API)</span>
+        <span class="tech-tag">Resume Parsing</span>
+        <span class="tech-tag">NLP Pipeline</span>
+      </div>
+
+      <h2>The Idea</h2>
+      <p>Most people send the same resume to 50 roles.</p>
+      <p>NextRole turns job applications into a system:</p>
+      <div style="background:#f0f0f0;border-left:3px solid #000080;padding:10px 14px;margin:10px 0;font-family:var(--chicago);font-size:12px;color:#111;">
+        Job description in → tailored resume + gap analysis + action plan out.
+      </div>
+
+      <h2>System Features</h2>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;">
+        <div style="border:2px solid;border-color:#fff #404040 #404040 #fff;background:#d4d0c8;padding:10px;">
+          <div style="font-family:var(--chicago);font-size:11px;font-weight:bold;margin-bottom:4px;">📊 Match Score</div>
+          <div style="font-size:11px;line-height:1.6;">Quantifies how well a resume aligns with a job description. Gives a clear signal before applying.</div>
+        </div>
+        <div style="border:2px solid;border-color:#fff #404040 #404040 #fff;background:#d4d0c8;padding:10px;">
+          <div style="font-family:var(--chicago);font-size:11px;font-weight:bold;margin-bottom:4px;">🔍 ATS / Recruiter Audit</div>
+          <div style="font-size:11px;line-height:1.6;">Flags missing keywords, formatting issues, and sections recruiters expect to see — before it hits the pile.</div>
+        </div>
+        <div style="border:2px solid;border-color:#fff #404040 #404040 #fff;background:#d4d0c8;padding:10px;">
+          <div style="font-family:var(--chicago);font-size:11px;font-weight:bold;margin-bottom:4px;">🧩 Skill Gap Identification</div>
+          <div style="font-size:11px;line-height:1.6;">Compares resume skills against job requirements. Surfaces what's missing so you can address it directly.</div>
+        </div>
+        <div style="border:2px solid;border-color:#fff #404040 #404040 #fff;background:#d4d0c8;padding:10px;">
+          <div style="font-family:var(--chicago);font-size:11px;font-weight:bold;margin-bottom:4px;">✏️ Automated Rewriting</div>
+          <div style="font-size:11px;line-height:1.6;">Uses Gemini to rewrite bullet points to better match job language — preserving facts, improving alignment.</div>
+        </div>
+      </div>
+
+      <h2>Why I Built It</h2>
+      <p>I built this to treat job searching like a feedback-driven system, ensuring resumes are keyword-aligned and clearly mapped to skills.</p>
+      <div style="background:#fffbe6;border-left:3px solid #c8c800;padding:8px 12px;margin:10px 0;font-family:var(--chicago);font-size:11px;">
+        💡 The pipeline removes the guesswork from applications — replacing it with structured, LLM-powered analysis.
+      </div>
+
+      <div style="margin-top:16px;">
+        <a class="proj-footer-btn" href="https://github.com/Nandar-Lynn/next-role" target="_blank">🐙 View GitHub Repository</a>
+      </div>
+    </div>`
+  }
+};
+
+// ══════════════════════════════════════════
+// SAFARI STATE
+// ══════════════════════════════════════════
+let safariHistory = ['home'];
+let safariIdx = 0;
+
+function openSafari(pageKey) {
+  openWin('win-safari');
+  if (pageKey) {
+    safariNavigate(pageKey);
+  } else {
+    safariRender(safariHistory[safariIdx]);
+  }
+}
+
+function safariNavigate(key) {
+  // trim forward history
+  safariHistory = safariHistory.slice(0, safariIdx + 1);
+  safariHistory.push(key);
+  safariIdx = safariHistory.length - 1;
+  safariRender(key);
+}
+
+function safariRender(key) {
+  const page = SAFARI_PAGES[key] || SAFARI_PAGES.home;
+  document.getElementById('safari-title').textContent = page.title;
+  document.getElementById('safari-addressbar').value = page.address;
+  document.getElementById('safari-viewport').innerHTML = page.html;
+  document.getElementById('safari-statusbar').innerHTML = `<span>${page.address}</span>`;
+  document.getElementById('safari-back').disabled = safariIdx <= 0;
+  document.getElementById('safari-fwd').disabled = safariIdx >= safariHistory.length - 1;
+  if (key === 'rickroll') startRickroll();
+}
+
+function startRickroll() {
+  const steps = [
+    [15,  'Verifying credentials...'],
+    [35,  'Checking hiring budget...'],
+    [55,  'Reviewing qualifications...'],
+    [72,  'Consulting HR department...'],
+    [88,  'Drafting offer letter...'],
+    [100, 'Contract ready. ✓']
+  ];
+  let i = 0;
+  function tick() {
+    const bar = document.getElementById('rr-bar');
+    const msg = document.getElementById('rr-msg');
+    if (!bar || !msg) return;
+    bar.style.width = steps[i][0] + '%';
+    msg.textContent = steps[i][1];
+    i++;
+    if (i < steps.length) {
+      setTimeout(tick, 650);
+    } else {
+      setTimeout(() => {
+        // Fade out loader, show iframe player
+        const loader = document.getElementById('rr-loader');
+        const player = document.getElementById('rr-player');
+        if (!loader || !player) return;
+        loader.style.transition = 'opacity 0.4s';
+        loader.style.opacity = '0';
+        setTimeout(() => {
+          loader.style.display = 'none';
+          player.style.display = 'block';
+          // Inject iframe into player div — nocookie domain has relaxed embedding
+          SFX.rickroll(); player.innerHTML = '<video autoplay controls loop style="width:100%;height:100%;display:block;background:#000;object-fit:contain;" src="media/rickroll.mp4"></video>';
+        }, 420);
+      }, 700);
+    }
+  }
+  setTimeout(tick, 500);
+}
+
+function safariBack() {
+  if (safariIdx > 0) { safariIdx--; safariRender(safariHistory[safariIdx]); }
+}
+function safariForward() {
+  if (safariIdx < safariHistory.length - 1) { safariIdx++; safariRender(safariHistory[safariIdx]); }
+}
+function safariRefresh() { safariRender(safariHistory[safariIdx]); }
+function safariGoAddress() {
+  const val = document.getElementById('safari-addressbar').value.trim();
+  const key = Object.keys(SAFARI_PAGES).find(k => SAFARI_PAGES[k].address === val) || 'home';
+  safariNavigate(key);
+}
+
+// ══════════════════════════════════════════
+// BOOT
+// ══════════════════════════════════════════
+(function boot() {
+  const bar = document.getElementById('boot-bar');
+  const msgEl = document.querySelector('.boot-welcome');
+  const messages = ['Loading System Resources…','Starting Extensions…','Preparing Desktop…','Almost ready…'];
+  const steps = [15, 35, 60, 85, 100];
+  let step = 0;
+  const tick = setInterval(() => {
+    if (step >= steps.length) { clearInterval(tick); return; }
+    const pct = steps[step];
+    bar.style.width = pct + '%';
+    if (messages[step]) msgEl.textContent = messages[step];
+    step++;
+    if (pct === 100) {
+      setTimeout(() => {
+        document.getElementById('boot-screen').style.display = 'none';
+        document.getElementById('login-screen').style.display = 'flex';
+      }, 600);
+    }
+  }, 420);
+})();
+
+// ══════════════════════════════════════════
+// LOGIN
+// ══════════════════════════════════════════
+function doLogin() {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('desktop').style.display = 'block';
+  document.getElementById('taskbar').style.display = 'flex';
+  buildProjects();
+  startClock();
+  makeDraggable(document.getElementById('sticky'));
+  // Show system alert easter egg after 90s
+  setTimeout(() => showSysAlert(), 90000);
+  setTimeout(refreshTaskbarLeft, 200);
+  // Login chime — slight delay so AudioContext can init
+  setTimeout(() => SFX.login(), 300);
+}
+
+// ══════════════════════════════════════════
+// CLOCK
+// ══════════════════════════════════════════
+function startClock() {
+  function tick() {
+    const now = new Date();
+    let h = now.getHours(), m = now.getMinutes();
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    const str = `${h}:${String(m).padStart(2,'0')} ${ampm}`;
+    document.getElementById('menu-clock').textContent = str;
+    document.getElementById('taskbar-clock').textContent = str;
+  }
+  tick(); setInterval(tick, 10000);
+}
+
+// ══════════════════════════════════════════
+// PROJECTS
+// ══════════════════════════════════════════
+function buildProjects() {
+  const grid = document.getElementById('proj-grid');
+  grid.innerHTML = '';
+  document.getElementById('proj-count').textContent = PROJECTS.length + (PROJECTS.length === 1 ? ' item' : ' items');
+  PROJECTS.forEach(p => {
+    const el = document.createElement('div');
+    el.className = 'proj-item';
+    el.innerHTML = `<div class="proj-icon">${p.icon}</div><div class="proj-name">${p.name}</div>`;
+    el.title = p.desc;
+    el.ondblclick = () => {
+      openSafari(p.safariPage);
+    };
+    grid.appendChild(el);
+  });
+}
+
+// ══════════════════════════════════════════
+// WINDOW MANAGEMENT
+// ══════════════════════════════════════════
+let zTop = 200;
+
+function openWin(id) {
+  const w = document.getElementById(id);
+  w.style.display = 'flex';
+  bringToFront(id);
+}
+function closeWin(id) {
+  document.getElementById(id).style.display = 'none';
+  setActive(null);
+}
+function minimizeWin(id) {
+  document.getElementById(id).style.display = 'none';
+}
+function maximizeWin(id) {
+  const w = document.getElementById(id);
+  const desk = document.getElementById('desktop');
+  if (w.dataset.maximized === '1') {
+    w.style.width = w.dataset.ow; w.style.height = w.dataset.oh;
+    w.style.left = w.dataset.ol; w.style.top = w.dataset.ot;
+    w.dataset.maximized = '0';
+  } else {
+    w.dataset.ow = w.style.width; w.dataset.oh = w.style.height;
+    w.dataset.ol = w.style.left; w.dataset.ot = w.style.top;
+    w.style.left = '0'; w.style.top = '0';
+    w.style.width = desk.offsetWidth + 'px';
+    w.style.height = desk.offsetHeight + 'px';
+    w.dataset.maximized = '1';
+  }
+}
+
+function setActive(id) {
+  document.querySelectorAll('.window').forEach(w => {
+    w.classList.remove('active-window'); w.classList.add('inactive');
+  });
+  if (id) {
+    const w = document.getElementById(id);
+    w.classList.add('active-window'); w.classList.remove('inactive');
+  }
+}
+
+function bringToFront(id) {
+  zTop++;
+  const w = document.getElementById(id);
+  w.style.zIndex = zTop;
+  setActive(id);
+}
+
+document.querySelectorAll('.window').forEach(w => {
+  w.addEventListener('mousedown', () => bringToFront(w.id));
+});
+
+// ══════════════════════════════════════════
+// DRAGGING
+// ══════════════════════════════════════════
+let dragging = null, dragOffX = 0, dragOffY = 0;
+
+function startDrag(e, id) {
+  if (e.target.classList.contains('win-btn')) return;
+  dragging = document.getElementById(id);
+  bringToFront(id);
+  dragOffX = e.clientX - dragging.offsetLeft;
+  dragOffY = e.clientY - dragging.offsetTop;
+  e.preventDefault();
+}
+
+function makeDraggable(el) {
+  const handle = el.querySelector('.sticky-title') || el;
+  handle.onmousedown = (e) => {
+    if (e.target.tagName === 'SPAN') return;
+    let ox = e.clientX - el.offsetLeft, oy = e.clientY - el.offsetTop;
+    function move(e2) { el.style.left = (e2.clientX - ox) + 'px'; el.style.top = (e2.clientY - oy) + 'px'; }
+    function up() { document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', up); }
+    document.addEventListener('mousemove', move);
+    document.addEventListener('mouseup', up);
+    e.preventDefault();
+  };
+}
+
+document.addEventListener('mousemove', e => {
+  if (!dragging) return;
+  const desk = document.getElementById('desktop');
+  let nx = Math.max(0, Math.min(e.clientX - dragOffX, desk.offsetWidth - dragging.offsetWidth));
+  let ny = Math.max(0, Math.min(e.clientY - dragOffY, desk.offsetHeight - dragging.offsetHeight));
+  dragging.style.left = nx + 'px'; dragging.style.top = ny + 'px';
+});
+document.addEventListener('mouseup', () => { dragging = null; });
+
+// ══════════════════════════════════════════
+// MENU DROPDOWNS
+// ══════════════════════════════════════════
+document.querySelectorAll('.menu-item').forEach(item => {
+  item.addEventListener('click', (e) => {
+    const wasActive = item.classList.contains('active');
+    document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+    if (!wasActive) item.classList.add('active');
+    e.stopPropagation();
+  });
+});
+document.addEventListener('click', () => {
+  document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+});
+
+// ══════════════════════════════════════════
+// APP ACTIONS
+// ══════════════════════════════════════════
+function showAbout()          { openWin('win-about'); }
+function showProjects()       { openWin('win-projects'); }
+function showResume()         { openWin('win-resume'); }
+function showAboutPortfolio() { openWin('win-about-portfolio'); }
+function doEmail()            { window.open('mailto:nandarkokolynn@gmail.com'); }
+function showTrash()          { showDialog('🗑️', 'The Trash is empty.\n\nYou deserve a clean desk!'); }
+
+function toggleSticky() {
+  const s = document.getElementById('sticky');
+  s.style.display = s.style.display === 'none' ? 'block' : 'none';
+}
+
+function selectIcon(el) {
+  document.querySelectorAll('.desk-icon').forEach(i => i.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function toggleCheck(li) { li.classList.toggle('sticky-checked'); }
+
+function doShutdown() {
+  showDialog('💤', 'Are you sure you want to Shut Down?', false, () => {
+    ['desktop','menubar','taskbar'].forEach(id => document.getElementById(id).style.opacity = '0');
+    setTimeout(() => {
+      document.body.innerHTML = '<div style="background:#000;height:100vh;display:flex;align-items:center;justify-content:center;font-family:monospace;color:#fff;font-size:14px;">It is now safe to turn off your computer.</div>';
+    }, 600);
+  }, true);
+}
+
+// ══════════════════════════════════════════
+// DIALOG
+// ══════════════════════════════════════════
+let dialogCallback = null;
+function showDialog(icon, msg, hasCancel = false, okCb = null) {
+  document.getElementById('dialog-icon').textContent = icon;
+  document.getElementById('dialog-msg').textContent = msg;
+  document.getElementById('dialog-cancel').style.display = hasCancel ? '' : 'none';
+  dialogCallback = okCb;
+  document.getElementById('dialog').style.display = 'flex';
+}
+function closeDialog(isOk) {
+  document.getElementById('dialog').style.display = 'none';
+  if (isOk && dialogCallback) dialogCallback();
+}
+function printResume() {
+  const content = document.getElementById('resume-printable').innerHTML;
+  const w = window.open('', '_blank', 'width=750,height=1000');
+  if (!w) { alert('Please allow popups for this page, then try again.'); return; }
+  w.document.write(`<!DOCTYPE html>
+<html><head><title>Nandar Ko Ko Lynn — Resume</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, 'Times New Roman', serif; font-size: 12px; color: #111;
+         padding: 32px 48px; max-width: 750px; margin: 0 auto; background: #fff; }
+  h1.resume-name { font-family: Arial, Helvetica, sans-serif; font-size: 22px; font-weight: bold;
+         letter-spacing: 2px; text-align: center; margin-bottom: 4px; }
+  .resume-header-sub { font-family: Arial, sans-serif; font-size: 11px; color: #444;
+         text-align: center; line-height: 1.8; margin-bottom: 10px; }
+  .resume-header-sep { border: none; border-top: 2px solid #222; margin: 10px 0 14px; }
+  .resume-section { margin-bottom: 14px; }
+  .resume-section h3 { font-family: Arial, sans-serif; font-size: 11px; font-weight: bold;
+         text-transform: uppercase; letter-spacing: 1.2px; border-bottom: 1px solid #bbb;
+         padding-bottom: 3px; margin-bottom: 8px; color: #333; }
+  .resume-item { margin-bottom: 9px; }
+  .ri-header { display: flex; justify-content: space-between; align-items: baseline;
+         margin-bottom: 3px; gap: 8px; }
+  .ri-header strong { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; }
+  .ri-header span { font-family: Arial, sans-serif; color: #666; font-size: 10.5px;
+         white-space: nowrap; }
+  ul { padding-left: 16px; margin-top: 3px; }
+  li { line-height: 1.75; margin-bottom: 2px; font-size: 11.5px; }
+  .resume-skills { display: flex; flex-direction: column; gap: 4px; }
+  .resume-skill-row { font-family: Arial, sans-serif; font-size: 11px; line-height: 1.6; }
+  .resume-skill-row b { font-weight: bold; }
+  .resume-ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+  .resume-ref-card { border: 1px solid #ddd; padding: 8px 10px; background: #f9f9f9; }
+  .ref-name { font-family: Arial, sans-serif; font-weight: bold; font-size: 11px; }
+  .ref-role { font-family: Arial, sans-serif; font-style: italic; font-size: 10px;
+         color: #666; margin-bottom: 3px; }
+  .ref-contact { font-size: 10px; line-height: 1.5; }
+  b { font-weight: bold; }
+  @media print {
+    body { padding: 20px 32px; }
+    @page { margin: 1.5cm; }
+  }
+</style>
+</head>
+<body>${content}
+<script>window.onload = function(){ window.print(); }<\/script>
+</body></html>`);
+  w.document.close();
+}
+
+function downloadResume() {
+  // Build a Blob from the resume HTML and trigger a download
+  const content = document.getElementById('resume-printable').innerHTML;
+  const fullHTML = `<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Nandar Ko Ko Lynn — Resume</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, serif; font-size: 12px; color: #111;
+         padding: 32px 48px; max-width: 750px; margin: 0 auto; background: #fff; }
+  h1.resume-name { font-family: Arial, sans-serif; font-size: 22px; font-weight: bold;
+         letter-spacing: 2px; text-align: center; margin-bottom: 4px; }
+  .resume-header-sub { font-family: Arial, sans-serif; font-size: 11px; color: #444;
+         text-align: center; line-height: 1.8; margin-bottom: 10px; }
+  .resume-header-sep { border: none; border-top: 2px solid #222; margin: 10px 0 14px; }
+  .resume-section { margin-bottom: 14px; }
+  .resume-section h3 { font-family: Arial, sans-serif; font-size: 11px; font-weight: bold;
+         text-transform: uppercase; letter-spacing: 1.2px; border-bottom: 1px solid #bbb;
+         padding-bottom: 3px; margin-bottom: 8px; color: #333; }
+  .resume-item { margin-bottom: 9px; }
+  .ri-header { display: flex; justify-content: space-between; align-items: baseline;
+         margin-bottom: 3px; gap: 8px; }
+  .ri-header strong { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; }
+  .ri-header span { font-family: Arial, sans-serif; color: #666; font-size: 10.5px; white-space: nowrap; }
+  ul { padding-left: 16px; margin-top: 3px; }
+  li { line-height: 1.75; margin-bottom: 2px; font-size: 11.5px; }
+  .resume-skills { display: flex; flex-direction: column; gap: 4px; }
+  .resume-skill-row { font-family: Arial, sans-serif; font-size: 11px; line-height: 1.6; }
+  .resume-ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+  .resume-ref-card { border: 1px solid #ddd; padding: 8px 10px; background: #f9f9f9; }
+  .ref-name { font-family: Arial, sans-serif; font-weight: bold; font-size: 11px; }
+  .ref-role { font-style: italic; font-size: 10px; color: #666; margin-bottom: 3px; }
+  .ref-contact { font-size: 10px; line-height: 1.5; }
+  b { font-weight: bold; }
+</style></head><body>${content}</body></html>`;
+  const blob = new Blob([fullHTML], { type: 'text/html' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Nandar_Ko_Ko_Lynn_Resume.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+
+// ══════════════════════════════════════════
+// GAME LAUNCHERS
+// ══════════════════════════════════════════
+function openCalc()  { openWin('win-calc'); }
+function openSnake() { openWin('win-snake'); snakeInit(); }
+function openBomb()  { openWin('win-bomb'); bombInit(); }
+
+// ══════════════════════════════════════════
+// CALCULATOR
+// ══════════════════════════════════════════
+(function() {
+  let calcBuf = '0', calcPrev = null, calcOper = null, calcReset = false;
+
+  function updateDisplay(v) {
+    const d = document.getElementById('calc-display');
+    if (d) d.textContent = String(v).slice(0, 12);
+  }
+
+  window.calcNum = function(n) { SFX.calcKey();
+    if (calcReset) { calcBuf = n === '.' ? '0.' : n; calcReset = false; }
+    else if (n === '.' && calcBuf.includes('.')) return;
+    else calcBuf = calcBuf === '0' && n !== '.' ? n : calcBuf + n;
+    updateDisplay(calcBuf);
+  };
+
+  window.calcOp = function(op) { SFX.calcKey();
+    if (calcPrev !== null && !calcReset) {
+      const res = applyOp(calcPrev, parseFloat(calcBuf), calcOper);
+      calcPrev = res; updateDisplay(res);
+    } else {
+      calcPrev = parseFloat(calcBuf);
+    }
+    calcOper = op; calcReset = true;
+  };
+
+  window.calcEquals = function() { SFX.calcKey();
+    if (calcPrev === null || calcOper === null) return;
+    const res = applyOp(calcPrev, parseFloat(calcBuf), calcOper);
+    updateDisplay(parseFloat(res.toFixed(10)));
+    calcPrev = null; calcOper = null; calcBuf = String(res); calcReset = true;
+  };
+
+  window.calcClear = function() { SFX.calcKey();
+    calcBuf = '0'; calcPrev = null; calcOper = null; calcReset = false;
+    updateDisplay('0');
+  };
+
+  function applyOp(a, b, op) {
+    switch(op) {
+      case '+': return a + b;
+      case '-': return a - b;
+      case '*': return a * b;
+      case '/': return b !== 0 ? a / b : 'ERR';
+      case '%': return a % b;
+      default:  return b;
+    }
+  }
+})();
+
+// ══════════════════════════════════════════
+// SNAKE
+// ══════════════════════════════════════════
+(function() {
+  const CELL = 16, COLS = 20, ROWS = 20;
+  let snake, dir, nextDir, food, score, hiScore = 0, loop, running = false;
+
+  function draw() {
+    const canvas = document.getElementById('snake-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    // background grid
+    ctx.fillStyle = '#111';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+      ctx.fillStyle = (x + y) % 2 === 0 ? '#141414' : '#111';
+      ctx.fillRect(x*CELL, y*CELL, CELL, CELL);
+    }
+
+    // food (blinking red pixel apple)
+    ctx.fillStyle = '#ff2200';
+    ctx.fillRect(food.x*CELL+2, food.y*CELL+2, CELL-4, CELL-4);
+    ctx.fillStyle = '#ff6644';
+    ctx.fillRect(food.x*CELL+4, food.y*CELL+4, 4, 4);
+
+    // snake body
+    snake.forEach((seg, i) => {
+      const isHead = i === 0;
+      ctx.fillStyle = isHead ? '#00ff44' : (i % 2 === 0 ? '#00cc22' : '#009911');
+      ctx.fillRect(seg.x*CELL+1, seg.y*CELL+1, CELL-2, CELL-2);
+      if (isHead) {
+        ctx.fillStyle = '#fff';
+        const ex = dir.x === 1 ? CELL-5 : dir.x === -1 ? 2 : 4;
+        const ey = dir.y === 1 ? CELL-5 : dir.y === -1 ? 2 : 3;
+        ctx.fillRect(seg.x*CELL+ex, seg.y*CELL+ey, 3, 3);
+        ctx.fillRect(seg.x*CELL+ex+(dir.y !== 0 ? 5 : 0), seg.y*CELL+ey+(dir.x !== 0 ? 4 : 0), 3, 3);
+      }
+    });
+  }
+
+  function placeFood() {
+    let pos;
+    do { pos = {x: Math.floor(Math.random()*COLS), y: Math.floor(Math.random()*ROWS)}; }
+    while (snake.some(s => s.x === pos.x && s.y === pos.y));
+    food = pos;
+  }
+
+  function step() {
+    dir = nextDir;
+    const head = {x: snake[0].x + dir.x, y: snake[0].y + dir.y};
+    if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS || snake.some(s => s.x === head.x && s.y === head.y)) {
+      running = false; clearInterval(loop);
+      if (score > hiScore) hiScore = score;
+      document.getElementById('snake-hi').textContent = hiScore;
+      document.getElementById('snake-status').textContent = 'GAME OVER';
+      document.getElementById('snake-status').style.color = '#f00'; SFX.snakeDie();
+      draw(); return;
+    }
+    snake.unshift(head);
+    if (head.x === food.x && head.y === food.y) {
+      score++; document.getElementById('snake-score').textContent = score; placeFood(); SFX.snakeEat();
+    } else { snake.pop(); }
+    draw();
+  }
+
+  window.snakeInit = function() {
+    snake = [{x:10,y:10},{x:9,y:10},{x:8,y:10}];
+    dir = {x:1,y:0}; nextDir = {x:1,y:0};
+    score = 0; running = false;
+    document.getElementById('snake-score').textContent = 0;
+    document.getElementById('snake-status').textContent = 'PRESS SPACE';
+    document.getElementById('snake-status').style.color = '#ff0';
+    clearInterval(loop); placeFood(); draw();
+  };
+
+  window.snakeStop = function() { running = false; clearInterval(loop); };
+
+  window.snakeStart = function() {
+    if (running) return;
+    running = true;
+    document.getElementById('snake-status').textContent = 'PLAYING';
+    document.getElementById('snake-status').style.color = '#0f0';
+    loop = setInterval(step, 130);
+  };
+
+  document.addEventListener('keydown', (e) => {
+    const win = document.getElementById('win-snake');
+    if (!win || win.style.display === 'none') return;
+    if (e.code === 'Space') { e.preventDefault(); if (!running) { snakeInit(); snakeStart(); } }
+    if (e.key === 'ArrowUp'    || e.key === 'w') { if (dir.y !== 1)  nextDir = {x:0,y:-1}; e.preventDefault(); }
+    if (e.key === 'ArrowDown'  || e.key === 's') { if (dir.y !== -1) nextDir = {x:0,y:1};  e.preventDefault(); }
+    if (e.key === 'ArrowLeft'  || e.key === 'a') { if (dir.x !== 1)  nextDir = {x:-1,y:0}; e.preventDefault(); }
+    if (e.key === 'ArrowRight' || e.key === 'd') { if (dir.x !== -1) nextDir = {x:1,y:0};  e.preventDefault(); }
+  });
+})();
+
+// ══════════════════════════════════════════
+// MINESWEEPER
+// ══════════════════════════════════════════
+(function() {
+  const COLS = 9, ROWS = 9, MINES = 10;
+  let board, revealed, flagged, gameOver, startTime, timerLoop, firstClick;
+
+  const COLORS = ['','#0000ff','#007b00','#ff0000','#00007b','#7b0000','#007b7b','#000','#808080'];
+
+  function bombCell(x, y) {
+    const b = board[y][x], r = revealed[y][x], f = flagged[y][x];
+    const btn = document.createElement('button');
+    btn.style.cssText = `width:100%;aspect-ratio:1;font-size:11px;font-weight:bold;cursor:pointer;
+      font-family:var(--chicago);border:2px solid;user-select:none;
+      border-color:${r ? '#808080 #fff #fff #808080' : '#fff #808080 #808080 #fff'};
+      background:${r ? '#c0c0c0' : '#c0c0c0'};color:${COLORS[b]||'#000'};`;
+
+    if (f && !r)       { btn.textContent = '🚩'; }
+    else if (!r)       { btn.textContent = ''; }
+    else if (b === -1) { btn.textContent = '💣'; btn.style.background = '#f00'; }
+    else if (b === 0)  { btn.textContent = ''; btn.style.borderColor = '#808080 #fff #fff #808080'; }
+    else               { btn.textContent = b; }
+
+    btn.onclick = (e) => { e.preventDefault(); if (!gameOver && !f) reveal(x, y); };
+    btn.oncontextmenu = (e) => { e.preventDefault(); if (!gameOver && !r) toggleFlag(x, y); };
+    return btn;
+  }
+
+  function render() {
+    const grid = document.getElementById('bomb-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) grid.appendChild(bombCell(x, y));
+    document.getElementById('bomb-count').textContent = String(MINES - flagged.flat().filter(Boolean).length).padStart(3,'0');
+  }
+
+  function reveal(x, y) {
+    if (x<0||x>=COLS||y<0||y>=ROWS||revealed[y][x]||flagged[y][x]) return;
+    if (firstClick) {
+      plantMines(x, y); firstClick = false;
+      startTime = Date.now();
+      clearInterval(timerLoop);
+      timerLoop = setInterval(() => {
+        const el = document.getElementById('bomb-timer');
+        if (el) el.textContent = String(Math.min(999, Math.floor((Date.now()-startTime)/1000))).padStart(3,'0');
+      }, 1000);
+    }
+    revealed[y][x] = true; SFX.mineReveal();
+    if (board[y][x] === -1) {
+      gameOver = true; clearInterval(timerLoop);
+      document.getElementById('bomb-face').textContent = '😵'; SFX.mineExplode();
+      for (let r=0;r<ROWS;r++) for (let c=0;c<COLS;c++) if (board[r][c]===-1) revealed[r][c]=true;
+      render(); return;
+    }
+    if (board[y][x] === 0) {
+      for (let dy=-1;dy<=1;dy++) for (let dx=-1;dx<=1;dx++) reveal(x+dx, y+dy);
+    }
+    // check win
+    let unrevealed = 0;
+    for (let r=0;r<ROWS;r++) for (let c=0;c<COLS;c++) if (!revealed[r][c]) unrevealed++;
+    if (unrevealed === MINES) {
+      gameOver = true; clearInterval(timerLoop);
+      document.getElementById('bomb-face').textContent = '😎'; SFX.mineWin();
+    }
+    render();
+  }
+
+  function toggleFlag(x, y) {
+    flagged[y][x] = !flagged[y][x]; render();
+  }
+
+  function plantMines(sx, sy) {
+    let placed = 0;
+    while (placed < MINES) {
+      const x = Math.floor(Math.random()*COLS), y = Math.floor(Math.random()*ROWS);
+      if (board[y][x] !== -1 && !(Math.abs(x-sx)<=1 && Math.abs(y-sy)<=1)) {
+        board[y][x] = -1;
+        for (let dy=-1;dy<=1;dy++) for (let dx=-1;dx<=1;dx++) {
+          const nx=x+dx, ny=y+dy;
+          if (nx>=0&&nx<COLS&&ny>=0&&ny<ROWS&&board[ny][nx]!==-1) board[ny][nx]++;
+        }
+        placed++;
+      }
+    }
+  }
+
+  window.bombInit = function() {
+    board = Array.from({length:ROWS}, ()=>Array(COLS).fill(0));
+    revealed = Array.from({length:ROWS}, ()=>Array(COLS).fill(false));
+    flagged  = Array.from({length:ROWS}, ()=>Array(COLS).fill(false));
+    gameOver = false; firstClick = true;
+    clearInterval(timerLoop);
+    const face = document.getElementById('bomb-face');
+    const timer = document.getElementById('bomb-timer');
+    if (face)  face.textContent = '🙂';
+    if (timer) timer.textContent = '000';
+    render();
+  };
+})();
+
+
+// ══════════════════════════════════════════
+// SYSTEM ALERT
+// ══════════════════════════════════════════
+function showSysAlert() {
+  SFX.notify();
+  const el = document.getElementById('sys-alert');
+  el.style.display = 'block';
+  // force reflow so transition fires
+  void el.offsetHeight;
+  el.style.transform = 'translateY(0)';
+  el.style.opacity = '1';
+}
+function hideSysAlert() {
+  const el = document.getElementById('sys-alert');
+  el.style.transform = 'translateY(120px)';
+  el.style.opacity = '0';
+  setTimeout(() => { el.style.display = 'none'; }, 380);
+}
+
+// Show alert 4 seconds after login, once
+let alertShown = false;
+const _origLogin = doLogin;
+// (fired via setTimeout after login in doLogin)
+
+// ══════════════════════════════════════════
+// TERMINAL
+// ══════════════════════════════════════════
+const TERMINAL_HISTORY = [];
+let termHistIdx = -1;
+
+const TERMINAL_RESPONSES = {
+  help: () => [
+    '<span style="color:#fff;font-weight:bold;">Available commands:</span>',
+    '',
+    '  <span style="color:#ffff44;">help</span>          — show this list',
+    '  <span style="color:#ffff44;">about</span>         — about Nandar',
+    '  <span style="color:#ffff44;">status</span>        — system diagnostics',
+    '  <span style="color:#ffff44;">whyhireme</span>     — compelling arguments',
+    '  <span style="color:#ffff44;">hirenandar</span>         — deploy decision',
+    '  <span style="color:#ffff44;">clear</span>         — clear terminal',
+    '',
+  ],
+  about: () => [
+    '<span style="color:#33ffff;">Nandar Ko Ko Lynn</span>',
+    'CS Graduate · Apple Retail Specialist · Perth, WA',
+    '',
+    'Full-stack thinker. Bottom-up builder.',
+    'From cables → servers → APIs → UI.',
+    '',
+  ],
+  status: () => [
+    '<span style="color:#fff;font-weight:bold;">Running diagnostics...</span>',
+    '',
+    '  Mental Stability .......... <span style="color:#ffcc00;">⚠ WARNING</span>',
+    '  Sleep Schedule ............ <span style="color:#ff4444;">✗ OFFLINE</span>',
+    '  GitHub Contributions ...... <span style="color:#33ff33;">✓ ACTIVE</span>',
+    '  Current Focus ............. <span style="color:#33ffff;">Building Cool Stuff</span>',
+    '',
+  ],
+  whyhireme: () => [
+    '<span style="color:#fff;font-weight:bold;">Compiling reasons...</span>',
+    '',
+    '  — I build systems because I genuinely enjoy solving problems.',
+    '  — I care about both backend architecture and user experience.',
+    '  — I learn fast because I build constantly.',
+    '  — I can work with people, not just code.',
+    '  — I turn ideas into working products instead of leaving them in Notion.',
+    '  — I survived university group projects. Twice.',
+    '  — I debug first, panic second.',
+    '',
+  ],
+};
+
+function terminalKey(e) {
+  const input = document.getElementById('terminal-input');
+  if (!input) return;
+  if (e.key === 'Enter') {
+    const cmd = input.value.trim().toLowerCase();
+    termAppend('<span style="color:#888;">nandar@macOS9:~$</span> ' + escHtml(input.value.trim()));
+    TERMINAL_HISTORY.unshift(input.value.trim());
+    termHistIdx = -1;
+    input.value = '';
+    if (!cmd) { termScroll(); return; }
+    if (cmd === 'clear') { document.getElementById('terminal-output').innerHTML = ''; return; }
+    if (cmd === 'hirenandar') {
+      termAppend('<span style="color:#ffcc00;">🔑 Permission granted.</span>');
+      termAppend('<span style="color:#33ff33;">Opening employment contract...</span>');
+      termScroll();
+      setTimeout(() => {
+        safariNavigate('rickroll');
+        openWin('win-safari');
+      }, 1200);
+      return;
+    }
+    const handler = TERMINAL_RESPONSES[cmd];
+    if (handler) {
+      handler().forEach(line => termAppend(line));
+    } else {
+      termAppend('<span style="color:#ff4444;">bash: ' + escHtml(cmd) + ': command not found</span>');
+      termAppend('<span style="color:#555;">Type <span style="color:#ffff44;">help</span> for available commands.</span>');
+      termAppend('');
+    }
+    termScroll();
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    if (termHistIdx < TERMINAL_HISTORY.length - 1) {
+      termHistIdx++;
+      input.value = TERMINAL_HISTORY[termHistIdx] || '';
+    }
+  } else if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    if (termHistIdx > 0) { termHistIdx--; input.value = TERMINAL_HISTORY[termHistIdx]; }
+    else { termHistIdx = -1; input.value = ''; }
+  }
+}
+
+function termAppend(html) {
+  const out = document.getElementById('terminal-output');
+  if (!out) return;
+  const line = document.createElement('div');
+  line.innerHTML = html;
+  out.appendChild(line);
+}
+
+function termScroll() {
+  const out = document.getElementById('terminal-output');
+  if (out) out.scrollTop = out.scrollHeight;
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function openTerminal() {
+  openWin('win-terminal');
+  const out = document.getElementById('terminal-output');
+  if (out && out.children.length === 0) {
+    // Boot message
+    termAppend('<span style="color:#33ffff;">MacOS 9 Terminal — v1.0</span>');
+    termAppend('<span style="color:#555;">Type <span style="color:#ffff44;">help</span> to begin.</span>');
+    termAppend('');
+  }
+  setTimeout(() => {
+    const inp = document.getElementById('terminal-input');
+    if (inp) inp.focus();
+  }, 50);
+}
+
+
+// ══════════════════════════════════════════
+// AUDIO ENGINE (Web Audio API — no files needed)
+// ══════════════════════════════════════════
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let _actx = null;
+let _masterVol = 0.7;
+let _muted = false;
+
+function getACtx() {
+  if (!_actx) _actx = new AudioCtx();
+  if (_actx.state === 'suspended') _actx.resume();
+  return _actx;
+}
+
+function playTone(freq, type, dur, vol, delay) {
+  if (_muted) return;
+  try {
+    const ctx = getACtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.type = type || 'square';
+    osc.frequency.setValueAtTime(freq, ctx.currentTime + (delay||0));
+    gain.gain.setValueAtTime((vol||0.15) * _masterVol, ctx.currentTime + (delay||0));
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (delay||0) + (dur||0.08));
+    osc.start(ctx.currentTime + (delay||0));
+    osc.stop(ctx.currentTime + (delay||0) + (dur||0.08) + 0.01);
+  } catch(e) {}
+}
+
+function playNoise(dur, vol) {
+  if (_muted) return;
+  try {
+    const ctx = getACtx();
+    const buf = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    const src = ctx.createBufferSource();
+    const gain = ctx.createGain();
+    src.buffer = buf;
+    src.connect(gain); gain.connect(ctx.destination);
+    gain.gain.setValueAtTime((vol||0.05) * _masterVol, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    src.start(); src.stop(ctx.currentTime + dur + 0.01);
+  } catch(e) {}
+}
+
+// Named sound effects
+const SFX = {
+  click() {
+    playTone(1200, 'square', 0.04, 0.12);
+  },
+  open() {
+    playTone(523, 'sine', 0.06, 0.1);
+    playTone(659, 'sine', 0.06, 0.1, 0.07);
+    playTone(784, 'sine', 0.1,  0.1, 0.14);
+  },
+  close() {
+    playTone(784, 'sine', 0.06, 0.08);
+    playTone(523, 'sine', 0.1,  0.08, 0.07);
+  },
+  login() {
+    // Classic Mac startup chime-ish
+    [523, 659, 784, 1046].forEach((f, i) => playTone(f, 'sine', 0.18, 0.15, i * 0.12));
+  },
+  error() {
+    playTone(220, 'sawtooth', 0.15, 0.15);
+    playTone(180, 'sawtooth', 0.15, 0.12, 0.12);
+  },
+  notify() {
+    playTone(880, 'sine', 0.08, 0.1);
+    playTone(1100, 'sine', 0.1, 0.1, 0.1);
+  },
+  snakeEat() {
+    playTone(660, 'square', 0.06, 0.12);
+    playTone(880, 'square', 0.06, 0.12, 0.06);
+  },
+  snakeDie() {
+    playTone(440, 'sawtooth', 0.08, 0.15);
+    playTone(330, 'sawtooth', 0.1, 0.15, 0.09);
+    playTone(220, 'sawtooth', 0.2, 0.15, 0.2);
+  },
+  mineReveal() {
+    playNoise(0.03, 0.08);
+  },
+  mineExplode() {
+    playNoise(0.08, 0.2);
+    playTone(80, 'sawtooth', 0.3, 0.2, 0.05);
+  },
+  mineWin() {
+    [523, 659, 784, 1046, 1318].forEach((f, i) => playTone(f, 'sine', 0.12, 0.12, i * 0.1));
+  },
+  calcKey() {
+    playTone(1000, 'square', 0.03, 0.08);
+  },
+  rickroll() {
+    playTone(330, 'sine', 0.1, 0.15);
+    playTone(415, 'sine', 0.1, 0.15, 0.12);
+    playTone(494, 'sine', 0.15, 0.15, 0.24);
+  }
+};
+
+// ══════════════════════════════════════════
+// VOLUME TRAY CONTROLS
+// ══════════════════════════════════════════
+function setVolume(v) {
+  _masterVol = v / 100;
+  _muted = false;
+  document.getElementById('mute-chk').checked = false;
+  document.getElementById('vol-label').textContent = v + '%';
+  updateVolIcon(v);
+  SFX.click();
+}
+
+function toggleMute(m) {
+  _muted = m;
+  updateVolIcon(m ? 0 : document.getElementById('vol-slider').value);
+}
+
+function updateVolIcon(v) {
+  const w1 = document.getElementById('vol-wave1');
+  const w2 = document.getElementById('vol-wave2');
+  if (!w1) return;
+  if (+v === 0 || _muted) { w1.style.display = 'none'; w2.style.display = 'none'; }
+  else if (+v < 50)       { w1.style.display = ''; w2.style.display = 'none'; }
+  else                    { w1.style.display = ''; w2.style.display = ''; }
+}
+
+function toggleVolPanel() {
+  SFX.click();
+  const p = document.getElementById('vol-panel');
+  p.style.display = p.style.display === 'none' ? 'block' : 'none';
+}
+
+// Close vol panel on outside click
+document.addEventListener('click', (e) => {
+  const panel = document.getElementById('vol-panel');
+  const btn = document.getElementById('tray-vol-btn');
+  if (panel && btn && !panel.contains(e.target) && !btn.contains(e.target)) {
+    panel.style.display = 'none';
+  }
+});
+
+// ══════════════════════════════════════════
+// BATTERY SIMULATION
+// ══════════════════════════════════════════
+(function() {
+  let pct = 78 + Math.floor(Math.random() * 20);
+  let dir = -1;
+  function updateBat() {
+    pct = Math.max(15, Math.min(100, pct + dir * (Math.random() > 0.7 ? 1 : 0)));
+    const fill = document.getElementById('bat-fill');
+    const tray = document.getElementById('tray-battery');
+    if (!fill) return;
+    fill.setAttribute('width', (14 * pct / 100).toFixed(1));
+    fill.setAttribute('fill', pct < 20 ? '#cc0000' : '#000');
+    if (tray) tray.title = `Battery: ${pct}%`;
+  }
+  updateBat();
+  setInterval(updateBat, 30000);
+})();
+
+// ══════════════════════════════════════════
+// TASKBAR WINDOW INDICATOR
+// ══════════════════════════════════════════
+const TB_WINDOWS = [
+  { id: 'win-about',           label: '🖥 About',    icon: '' },
+  { id: 'win-projects',        label: '📁 Projects', icon: '' },
+  { id: 'win-resume',          label: '📄 Résumé',   icon: '' },
+  { id: 'win-safari',          label: '🧭 Safari',   icon: '' },
+  { id: 'win-terminal',        label: '⬛ Terminal',  icon: '' },
+  { id: 'win-calc',            label: '🖩 Calc',     icon: '' },
+  { id: 'win-snake',           label: '🐍 Snake',    icon: '' },
+  { id: 'win-bomb',            label: '💣 Mines',    icon: '' },
+  { id: 'win-about-portfolio', label: '🖥 Portfolio', icon: '' },
+];
+
+function refreshTaskbarLeft() {
+  const bar = document.getElementById('taskbar-left');
+  if (!bar) return;
+  bar.innerHTML = '';
+  TB_WINDOWS.forEach(w => {
+    const el = document.getElementById(w.id);
+    if (!el || el.style.display === 'none') return;
+    const btn = document.createElement('button');
+    btn.className = 'taskbar-win-btn' + (el.classList.contains('active-window') ? ' tb-active' : '');
+    btn.textContent = w.label;
+    btn.title = w.label;
+    btn.onclick = () => {
+      SFX.click();
+      if (el.style.display === 'none') { openWin(w.id); }
+      else if (el.classList.contains('active-window')) { minimizeWin(w.id); }
+      else { bringToFront(w.id); }
+      refreshTaskbarLeft();
+    };
+    bar.appendChild(btn);
+  });
+}
+
+// ══════════════════════════════════════════
+// HOOK SOUNDS INTO EXISTING FUNCTIONS
+// ══════════════════════════════════════════
+const _origOpenWin = openWin;
+openWin = function(id) {
+  SFX.open();
+  _origOpenWin(id);
+  setTimeout(refreshTaskbarLeft, 50);
+};
+
+const _origCloseWin = closeWin;
+closeWin = function(id) {
+  SFX.close();
+  _origCloseWin(id);
+  setTimeout(refreshTaskbarLeft, 50);
+};
+
+const _origMinimizeWin = minimizeWin;
+minimizeWin = function(id) {
+  SFX.close();
+  _origMinimizeWin(id);
+  setTimeout(refreshTaskbarLeft, 50);
+};
+
+const _origBringToFront = bringToFront;
+bringToFront = function(id) {
+  _origBringToFront(id);
+  setTimeout(refreshTaskbarLeft, 50);
+};
+
+// Add click sfx to all static buttons on desktop
+document.addEventListener('click', (e) => {
+  const t = e.target;
+  if (t.matches('.task-btn, .toolbar-btn, .about-link, .dialog-btn, .calc-btn, .win-btn, .tray-btn, .taskbar-win-btn')) {
+    SFX.click();
+  }
+});
+
+// ══════════════════════════════════════════
+// CLOSE RICKROLL
+// ══════════════════════════════════════════
+function closeRickroll() {
+  SFX.close();
+  // Stop video
+  const player = document.getElementById('rr-player');
+  if (player) {
+    const vid = player.querySelector('video');
+    if (vid) { vid.pause(); vid.src = ''; }
+    player.style.display = 'none';
+    player.innerHTML = '';
+  }
+  const loader = document.getElementById('rr-loader');
+  if (loader) { loader.style.display = 'flex'; loader.style.opacity = '1'; }
+  // Navigate back to home
+  safariNavigate('home');
+}
+
+
+document.getElementById('desktop').addEventListener('click', (e) => {
+  if (!e.target.closest('.desk-icon') && !e.target.closest('.window') && !e.target.closest('#sticky')) {
+    document.querySelectorAll('.desk-icon').forEach(i => i.classList.remove('selected'));
+  }
+});
+</script>
+</body>
+</html>
